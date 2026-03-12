@@ -1,0 +1,10 @@
+targets:
+  $default:
+    builders:
+      freezed:
+        options:
+          make_collections_unmodifiable: true
+          union_value_case: none
+          map_value_case: none
+          union_key: type
+          unsealed: true

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "504492670313",
+    "project_id": "jkc8-tokyo-trip",
+    "storage_bucket": "jkc8-tokyo-trip.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:504492670313:android:053f28f9236ab6c34e51f8",
+        "android_client_info": {
+          "package_name": "com.jkc8.tokyoplanner.tokyo_trip_planner"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCxTnKXLdz_EgF3-quWFR2Uu0kupzQI_V8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,28 @@
+# 使用最新 LTS 版本的 Node.js
+FROM node:20-slim
+
+# 1. 安裝系統必要工具
+RUN apt-get update && apt-get install -y \
+    curl \
+    git \
+    unzip \
+    ca-certificates \
+    xz-utils \
+    && rm -rf /var/lib/apt/lists/*
+
+# 2. 安裝 Firebase CLI
+RUN npm install -g firebase-tools
+
+# 3. 下載並解壓縮 Flutter (更新至 3.41.3 以符合 Dart 3.11.1 需求)
+RUN curl -fL -o flutter.tar.xz https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.41.3-stable.tar.xz \
+    && mkdir -p /opt \
+    && tar xf flutter.tar.xz -C /opt \
+    && rm flutter.tar.xz
+
+# 4. 設定環境變數
+ENV PATH="$PATH:/opt/flutter/bin"
+
+# 預熱 Flutter 並修正權限
+RUN git config --global --add safe.directory /opt/flutter && flutter doctor
+
+WORKDIR /app
