@@ -48,6 +48,7 @@ flutter:
 
   assets:
     - jkc8_logo.png
+    - shorebird.yaml
 
 flutter_launcher_icons:
   android: true
