@@ -91,17 +91,19 @@ class _ChecklistTabState extends ConsumerState<_ChecklistTab> {
         }).toList();
 
         // Collect categories for sub-filter
-        final categories = items
-            .where((c) => c.category != null && c.category!.isNotEmpty)
-            .map((c) => c.category!)
-            .toSet()
-            .toList()
-          ..sort();
+        final categories =
+            items
+                .where((c) => c.category != null && c.category!.isNotEmpty)
+                .map((c) => c.category!)
+                .toSet()
+                .toList()
+              ..sort();
 
         var shown = items;
         if (_filterAssigneeId != null) {
-          shown =
-              shown.where((c) => c.assigneeId == _filterAssigneeId).toList();
+          shown = shown
+              .where((c) => c.assigneeId == _filterAssigneeId)
+              .toList();
         }
         if (_filterCategory != null) {
           shown = shown.where((c) => c.category == _filterCategory).toList();
@@ -115,8 +117,10 @@ class _ChecklistTabState extends ConsumerState<_ChecklistTab> {
                 height: 48,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   children: [
                     _FilterChip(
                       label: '所有負責人',
@@ -139,8 +143,10 @@ class _ChecklistTabState extends ConsumerState<_ChecklistTab> {
               height: 48,
               child: ListView(
                 scrollDirection: Axis.horizontal,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 children: [
                   _FilterChip(
                     label: '全部分類',
@@ -174,13 +180,15 @@ class _ChecklistTabState extends ConsumerState<_ChecklistTab> {
                         final currentUser = ref.watch(authProvider);
                         var assignee = item.assigneeId != null
                             ? (users.isEmpty
-                                ? User(id: item.assigneeId!, name: '載入中...')
-                                : users.firstWhere(
-                                    (u) => u.id == item.assigneeId,
-                                    orElse: () => users.first,
-                                  ))
+                                  ? User(id: item.assigneeId!, name: '載入中...')
+                                  : users.firstWhere(
+                                      (u) => u.id == item.assigneeId,
+                                      orElse: () => users.first,
+                                    ))
                             : null;
-                        if (assignee != null && currentUser != null && currentUser.id == assignee.id) {
+                        if (assignee != null &&
+                            currentUser != null &&
+                            currentUser.id == assignee.id) {
                           assignee = currentUser;
                         }
 
@@ -224,10 +232,18 @@ class _ChecklistTabState extends ConsumerState<_ChecklistTab> {
                                   CircleAvatar(
                                     radius: 14,
                                     backgroundColor: AppColors.primaryLight,
-                                    backgroundImage: (assignee.avatarUrl != null && assignee.avatarUrl!.startsWith('http'))
+                                    backgroundImage:
+                                        (assignee.avatarUrl != null &&
+                                            assignee.avatarUrl!.startsWith(
+                                              'http',
+                                            ))
                                         ? NetworkImage(assignee.avatarUrl!)
                                         : null,
-                                    child: (assignee.avatarUrl == null || !assignee.avatarUrl!.startsWith('http'))
+                                    child:
+                                        (assignee.avatarUrl == null ||
+                                            !assignee.avatarUrl!.startsWith(
+                                              'http',
+                                            ))
                                         ? Text(
                                             assignee.name.substring(0, 1),
                                             style: const TextStyle(
@@ -651,15 +667,17 @@ class _ChecklistFormSheetState extends State<_ChecklistFormSheet> {
     }
     widget.onSave(
       ChecklistItem(
-        id: widget.existing?.id ??
+        id:
+            widget.existing?.id ??
             'cl_${DateTime.now().millisecondsSinceEpoch}',
         tripId: 'trip-001',
         title: _titleCtrl.text.trim(),
         type: _type,
         category: _finalCategory.isEmpty ? null : _finalCategory,
         assigneeId: _type == 'GROUP' ? _assigneeId : null,
-        ownerId: widget.existing?.ownerId ?? 
-                 (_type == 'PERSONAL' ? widget.currentUserId : null),
+        ownerId:
+            widget.existing?.ownerId ??
+            (_type == 'PERSONAL' ? widget.currentUserId : null),
         isCompleted: widget.existing?.isCompleted ?? false,
       ),
     );

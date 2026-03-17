@@ -23,7 +23,11 @@ class VoucherNotifier extends AsyncNotifier<List<Voucher>> {
     return completer.future;
   }
 
-  Future<void> add(Voucher item, [Uint8List? pickedBytes, String? fileName]) async {
+  Future<void> add(
+    Voucher item, [
+    Uint8List? pickedBytes,
+    String? fileName,
+  ]) async {
     try {
       final firestore = ref.read(firestoreServiceProvider);
       var toSave = item;
@@ -34,14 +38,16 @@ class VoucherNotifier extends AsyncNotifier<List<Voucher>> {
           extension = fileName.split('.').last.toLowerCase();
         }
 
-        print('Uploading voucher file for item ${item.id} (ext: $extension)...');
+        print(
+          'Uploading voucher file for item ${item.id} (ext: $extension)...',
+        );
         final uploadResult = await firestore.uploadVoucherFile(
           'trip-001',
           item.id,
           pickedBytes,
           extension,
         );
-        
+
         toSave = item.copyWith(
           cloudUrl: uploadResult['url'],
           firebaseStoragePath: uploadResult['path'],
@@ -76,5 +82,5 @@ class VoucherNotifier extends AsyncNotifier<List<Voucher>> {
 
 final voucherProvider =
     AsyncNotifierProvider.autoDispose<VoucherNotifier, List<Voucher>>(
-        VoucherNotifier.new);
-
+      VoucherNotifier.new,
+    );

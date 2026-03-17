@@ -26,23 +26,32 @@ class ChecklistItemNotifier extends AsyncNotifier<List<ChecklistItem>> {
     final list = state.value ?? [];
     final item = list.firstWhere((c) => c.id == id);
     final updated = item.copyWith(isCompleted: !item.isCompleted);
-    await ref.read(firestoreServiceProvider).saveChecklistItem('trip-001', updated);
+    await ref
+        .read(firestoreServiceProvider)
+        .saveChecklistItem('trip-001', updated);
   }
 
   Future<void> add(ChecklistItem item) async {
-    await ref.read(firestoreServiceProvider).saveChecklistItem('trip-001', item);
+    await ref
+        .read(firestoreServiceProvider)
+        .saveChecklistItem('trip-001', item);
   }
 
   Future<void> updateItem(ChecklistItem item) async {
-    await ref.read(firestoreServiceProvider).saveChecklistItem('trip-001', item);
+    await ref
+        .read(firestoreServiceProvider)
+        .saveChecklistItem('trip-001', item);
   }
 
   Future<void> remove(String id) async {
-    await ref.read(firestoreServiceProvider).deleteChecklistItem('trip-001', id);
+    await ref
+        .read(firestoreServiceProvider)
+        .deleteChecklistItem('trip-001', id);
   }
 }
 
 final checklistProvider =
-    AsyncNotifierProvider.autoDispose<ChecklistItemNotifier, List<ChecklistItem>>(
-        ChecklistItemNotifier.new);
-
+    AsyncNotifierProvider.autoDispose<
+      ChecklistItemNotifier,
+      List<ChecklistItem>
+    >(ChecklistItemNotifier.new);

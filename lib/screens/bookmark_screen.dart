@@ -11,6 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../utils/places_helper.dart';
+import '../providers/places_provider.dart';
 
 class BookmarkScreen extends ConsumerStatefulWidget {
   const BookmarkScreen({Key? key}) : super(key: key);
@@ -33,17 +34,19 @@ class _BookmarkScreenState extends ConsumerState<BookmarkScreen> {
       body: bookmarksAsync.when(
         data: (all) {
           // Collect unique categories for sub-filter
-          final categories = all
-              .map((b) => b.category)
-              .toSet()
-              .where((c) => c.isNotEmpty)
-              .toList()
-            ..sort();
+          final categories =
+              all
+                  .map((b) => b.category)
+                  .toSet()
+                  .where((c) => c.isNotEmpty)
+                  .toList()
+                ..sort();
 
           var shown = all;
           if (_filterCreatorId != null) {
-            shown =
-                shown.where((b) => b.createdById == _filterCreatorId).toList();
+            shown = shown
+                .where((b) => b.createdById == _filterCreatorId)
+                .toList();
           }
           if (_filterCategory != null) {
             shown = shown.where((b) => b.category == _filterCategory).toList();
@@ -56,8 +59,10 @@ class _BookmarkScreenState extends ConsumerState<BookmarkScreen> {
                 height: 48,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   children: [
                     _FilterChip(
                       label: '所有成員',
@@ -80,8 +85,10 @@ class _BookmarkScreenState extends ConsumerState<BookmarkScreen> {
                 height: 48,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   children: [
                     _FilterChip(
                       label: '全部分類',
@@ -120,7 +127,8 @@ class _BookmarkScreenState extends ConsumerState<BookmarkScreen> {
                                   (u) => u.id == bm.createdById,
                                   orElse: () => users.first,
                                 );
-                          if (currentUser != null && currentUser.id == creator.id) {
+                          if (currentUser != null &&
+                              currentUser.id == creator.id) {
                             creator = currentUser;
                           }
                           return _BookmarkTile(
@@ -226,10 +234,14 @@ class _BookmarkTile extends StatelessWidget {
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         leading: CircleAvatar(
           backgroundColor: AppColors.primary,
-          backgroundImage: (creator.avatarUrl != null && creator.avatarUrl!.startsWith('http'))
+          backgroundImage:
+              (creator.avatarUrl != null &&
+                  creator.avatarUrl!.startsWith('http'))
               ? NetworkImage(creator.avatarUrl!)
               : null,
-          child: (creator.avatarUrl == null || !creator.avatarUrl!.startsWith('http'))
+          child:
+              (creator.avatarUrl == null ||
+                  !creator.avatarUrl!.startsWith('http'))
               ? Text(
                   creator.name.substring(0, 1),
                   style: const TextStyle(
@@ -254,7 +266,10 @@ class _BookmarkTile extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 2),
                 child: Text(
                   '📍 ${bm.location}',
-                  style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ),
             const SizedBox(height: 2),
@@ -262,10 +277,16 @@ class _BookmarkTile extends StatelessWidget {
               children: [
                 Text(
                   bm.category,
-                  style: const TextStyle(color: AppColors.textMuted, fontSize: 11),
+                  style: const TextStyle(
+                    color: AppColors.textMuted,
+                    fontSize: 11,
+                  ),
                 ),
                 if (bm.note != null && bm.note!.isNotEmpty) ...[
-                  const Text(' • ', style: TextStyle(color: AppColors.textMuted)),
+                  const Text(
+                    ' • ',
+                    style: TextStyle(color: AppColors.textMuted),
+                  ),
                   Expanded(
                     child: Text(
                       '💬 ${bm.note}',
@@ -298,9 +319,9 @@ class _BookmarkTile extends StatelessWidget {
                     await launchUrl(url, mode: LaunchMode.externalApplication);
                   } else {
                     if (context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('無法開啟地圖連結')),
-                      );
+                      ScaffoldMessenger.of(
+                        context,
+                      ).showSnackBar(const SnackBar(content: Text('無法開啟地圖連結')));
                     }
                   }
                 },
@@ -321,7 +342,7 @@ class _BookmarkTile extends StatelessWidget {
 }
 
 // ── Bookmark Form Sheet ──────────────────────────────────────────
-class _BookmarkFormSheet extends StatefulWidget {
+class _BookmarkFormSheet extends ConsumerStatefulWidget {
   final Bookmark? existing;
   final void Function(Bookmark) onSave;
   final VoidCallback? onDelete;
@@ -335,10 +356,10 @@ class _BookmarkFormSheet extends StatefulWidget {
   });
 
   @override
-  State<_BookmarkFormSheet> createState() => _BookmarkFormSheetState();
+  ConsumerState<_BookmarkFormSheet> createState() => _BookmarkFormSheetState();
 }
 
-class _BookmarkFormSheetState extends State<_BookmarkFormSheet> {
+class _BookmarkFormSheetState extends ConsumerState<_BookmarkFormSheet> {
   late final TextEditingController _nameCtrl; // 標題
   late final TextEditingController _locationCtrl; // 地址
   late final TextEditingController _mapCtrl;
@@ -417,9 +438,10 @@ class _BookmarkFormSheetState extends State<_BookmarkFormSheet> {
             const SizedBox(height: 6),
             GestureDetector(
               onTap: () async {
+                final repo = ref.read(placesRepositoryProvider);
                 final p = await showSearch<PlaceSearchResult?>(
                   context: context,
-                  delegate: GooglePlacesSearchDelegate(),
+                  delegate: GooglePlacesSearchDelegate(repository: repo),
                 );
                 if (p != null) {
                   setState(() {
@@ -431,25 +453,8 @@ class _BookmarkFormSheetState extends State<_BookmarkFormSheet> {
                   });
 
                   try {
-                    const key = "AIzaSyBB0IjpinF6s2Pe703LumC_EIT5pxV7LPU";
-                    final uri = Uri.parse('https://places.googleapis.com/v1/places/${p.placeId}');
-                    final res = await http.get(
-                      uri,
-                      headers: {
-                        'X-Goog-Api-Key': key,
-                        'X-Goog-FieldMask': 'id,displayName,location',
-                      }
-                    );
-
-                    if (res.statusCode == 200) {
-                      final data = jsonDecode(res.body);
-                      final loc = data['location'];
-                      if (loc != null) {
-                        final lat = loc['latitude'];
-                        final lng = loc['longitude'];
-                        _mapCtrl.text = 'https://www.google.com/maps/search/?api=1&query=$lat,$lng';
-                      }
-                    }
+                    final details = await repo.getPlaceDetails(p.placeId);
+                    _mapCtrl.text = 'https://www.google.com/maps/search/?api=1&query=${details.lat},${details.lng}';
                   } catch (e) {
                     debugPrint("Places details fetch error: $e");
                   }
@@ -460,17 +465,17 @@ class _BookmarkFormSheetState extends State<_BookmarkFormSheet> {
                   controller: _locationCtrl,
                   decoration: const InputDecoration(
                     hintText: '點擊搜尋地址...',
-                    prefixIcon: Icon(Icons.location_on, color: AppColors.primary, size: 20),
+                    prefixIcon: Icon(
+                      Icons.location_on,
+                      color: AppColors.primary,
+                      size: 20,
+                    ),
                   ),
                 ),
               ),
             ),
             const SizedBox(height: 12),
-            _field(
-              'Google Map 連結 (搜尋後自動填寫)',
-              _mapCtrl,
-              hint: '搜尋地點後會自動填寫',
-            ),
+            _field('Google Map 連結 (搜尋後自動填寫)', _mapCtrl, hint: '搜尋地點後會自動填寫'),
             const SizedBox(height: 12),
             // Task 3.2: category dropdown
             const Text(
@@ -627,13 +632,18 @@ class _BookmarkFormSheetState extends State<_BookmarkFormSheet> {
     }
     widget.onSave(
       Bookmark(
-        id: widget.existing?.id ??
+        id:
+            widget.existing?.id ??
             'bm_${DateTime.now().millisecondsSinceEpoch}',
         tripId: 'trip-001',
         name: _nameCtrl.text.trim(),
         category: _finalCategory.isEmpty ? '其他' : _finalCategory,
-        location: _locationCtrl.text.trim().isEmpty ? null : _locationCtrl.text.trim(),
-        googleMapUrl: _mapCtrl.text.trim().isEmpty ? null : _mapCtrl.text.trim(),
+        location: _locationCtrl.text.trim().isEmpty
+            ? null
+            : _locationCtrl.text.trim(),
+        googleMapUrl: _mapCtrl.text.trim().isEmpty
+            ? null
+            : _mapCtrl.text.trim(),
         googlePlaceId: _selectedPlaceId,
         note: _noteCtrl.text.trim().isEmpty ? null : _noteCtrl.text.trim(),
         createdById: widget.existing?.createdById ?? widget.currentUserId,

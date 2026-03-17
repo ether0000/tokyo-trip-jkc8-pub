@@ -59,12 +59,57 @@ class _MainLayoutScreenState extends ConsumerState<MainLayoutScreen> {
     final notifications = notificationState.value ?? [];
     final hasUnreadNotifs = notifications.any((n) => !n.isRead);
 
-    print('MainLayout: Building. User: ${user?.name}, Notifs: ${notifications.length}, Unread: ${notifications.where((n)=>!n.isRead).length}, NotifState: ${notificationState.runtimeType}');
+    print(
+      'MainLayout: Building. User: ${user?.name}, Notifs: ${notifications.length}, Unread: ${notifications.where((n) => !n.isRead).length}, NotifState: ${notificationState.runtimeType}',
+    );
 
     return Scaffold(
       appBar: AppBar(
         title: Text(_titles[_currentIndex]),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.flight_rounded),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const FlightsScreen()),
+            ),
+            tooltip: '機票',
+          ),
+          IconButton(
+            icon: const Icon(Icons.hotel_rounded),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const HotelsScreen()),
+            ),
+            tooltip: '住宿',
+          ),
+          Stack(
+            children: [
+              IconButton(
+                icon: const Icon(Icons.notifications_none_rounded),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const NotificationsScreen(),
+                  ),
+                ),
+                tooltip: '通知',
+              ),
+              if (hasUnreadNotifs)
+                Positioned(
+                  top: 10,
+                  right: 10,
+                  child: Container(
+                    width: 8,
+                    height: 8,
+                    decoration: const BoxDecoration(
+                      color: Colors.red,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                ),
+            ],
+          ),
           // ── 使用者頭像 + PopupMenu ──
           if (user != null)
             Padding(
@@ -178,6 +223,7 @@ class _MainLayoutScreenState extends ConsumerState<MainLayoutScreen> {
                     'trip_members',
                   ),
                   _menuItem(Icons.flight_takeoff_rounded, 'Flights', 'flights'),
+                  _menuItem(Icons.hotel_rounded, 'Hotels', 'hotels'),
                   _menuItemWithBadge(
                     Icons.notifications_none_rounded,
                     'Notifications',
@@ -185,7 +231,11 @@ class _MainLayoutScreenState extends ConsumerState<MainLayoutScreen> {
                     hasUnread: hasUnreadNotifs,
                   ),
                   _menuItem(Icons.settings_outlined, 'Settings', 'settings'),
-                  _menuItem(Icons.qr_code_scanner_rounded, 'Vouchers', 'vouchers'),
+                  _menuItem(
+                    Icons.qr_code_scanner_rounded,
+                    'Vouchers',
+                    'vouchers',
+                  ),
                   const PopupMenuDivider(),
                   _menuItem(
                     Icons.logout_rounded,
@@ -221,6 +271,7 @@ class _MainLayoutScreenState extends ConsumerState<MainLayoutScreen> {
           child: BottomNavigationBar(
             currentIndex: _currentIndex,
             onTap: (i) => setState(() => _currentIndex = i),
+            type: BottomNavigationBarType.fixed,
             items: _navItems
                 .map(
                   (item) => BottomNavigationBarItem(
@@ -310,13 +361,17 @@ class _UserAvatar extends StatelessWidget {
     return CircleAvatar(
       radius: size / 2,
       backgroundColor: AppColors.secondaryLight,
-      backgroundImage: avatarUrl != null && avatarUrl!.startsWith('http') 
-          ? NetworkImage(avatarUrl!) 
+      backgroundImage: avatarUrl != null && avatarUrl!.startsWith('http')
+          ? NetworkImage(avatarUrl!)
           : null,
-      onBackgroundImageError: (avatarUrl != null && avatarUrl!.startsWith('http'))
+      onBackgroundImageError:
+          (avatarUrl != null && avatarUrl!.startsWith('http'))
           ? (exception, stackTrace) => print('Avatar error: $exception')
           : null,
-      child: (avatarUrl == null || avatarUrl!.isEmpty || !avatarUrl!.startsWith('http'))
+      child:
+          (avatarUrl == null ||
+              avatarUrl!.isEmpty ||
+              !avatarUrl!.startsWith('http'))
           ? Text(
               name.substring(0, 1),
               style: TextStyle(

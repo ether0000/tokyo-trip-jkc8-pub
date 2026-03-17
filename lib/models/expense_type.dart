@@ -1,4 +1,1 @@
-enum ExpenseType {
-  group,
-  personal,
-}
+enum ExpenseType { group, personal }

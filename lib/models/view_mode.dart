@@ -1,4 +1,1 @@
-enum ViewMode {
-  group,
-  personal,
-}
+enum ViewMode { group, personal }

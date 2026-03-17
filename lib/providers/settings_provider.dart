@@ -53,4 +53,6 @@ class SettingsNotifier extends Notifier<UserSettings> {
   }
 }
 
-final settingsProvider = NotifierProvider<SettingsNotifier, UserSettings>(() => SettingsNotifier());
+final settingsProvider = NotifierProvider<SettingsNotifier, UserSettings>(
+  () => SettingsNotifier(),
+);

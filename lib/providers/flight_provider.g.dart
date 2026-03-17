@@ -82,7 +82,7 @@ final class FlightListProvider
   }
 }
 
-String _$flightListHash() => r'1df9bc414a0c976bd328a0983bd61c9f03656f52';
+String _$flightListHash() => r'b61a207903d5ac6ddda2f1faa44e96477f5be70e';
 
 abstract class _$FlightList extends $Notifier<List<Flight>> {
   List<Flight> build();

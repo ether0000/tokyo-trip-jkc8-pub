@@ -72,9 +72,7 @@ class NotificationsScreen extends ConsumerWidget {
                               : FontWeight.bold,
                         ),
                       ),
-                      subtitle: Text(
-                        '${notification.type} Notification',
-                      ),
+                      subtitle: Text('${notification.type} Notification'),
                       trailing: Text(
                         DateFormat('MM/dd HH:mm').format(notification.time),
                         style: const TextStyle(

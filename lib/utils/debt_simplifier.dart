@@ -38,11 +38,13 @@ class DebtSimplifier {
           ? creditor.value
           : debtor.value.abs();
 
-      result.add(DebtTransfer(
-        fromId: debtor.key,
-        toId: creditor.key,
-        amount: double.parse(transfer.toStringAsFixed(0)),
-      ));
+      result.add(
+        DebtTransfer(
+          fromId: debtor.key,
+          toId: creditor.key,
+          amount: double.parse(transfer.toStringAsFixed(0)),
+        ),
+      );
 
       net[creditor.key] = creditor.value - transfer;
       net[debtor.key] = debtor.value + transfer;
@@ -66,8 +68,9 @@ class DebtSimplifier {
         continue;
       }
 
-      final splitCount =
-          item.splitWithIds.isEmpty ? 1 : item.splitWithIds.length;
+      final splitCount = item.splitWithIds.isEmpty
+          ? 1
+          : item.splitWithIds.length;
       final share = item.amountTwd / splitCount;
 
       // 付款人記為「已付（+）」
@@ -82,4 +85,3 @@ class DebtSimplifier {
     return net;
   }
 }
-

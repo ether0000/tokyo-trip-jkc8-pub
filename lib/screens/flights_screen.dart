@@ -33,10 +33,12 @@ class _FlightsScreenState extends ConsumerState<FlightsScreen> {
       FocusScope.of(context).unfocus();
     } catch (e) {
       if (mounted) {
-        final message = e.toString().contains('Exception: ') 
-            ? e.toString().split('Exception: ').last 
+        final message = e.toString().contains('Exception: ')
+            ? e.toString().split('Exception: ').last
             : e.toString();
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('暫時無法新增航班: $message')));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('暫時無法新增航班: $message')));
       }
     } finally {
       if (mounted) {
@@ -67,15 +69,19 @@ class _FlightsScreenState extends ConsumerState<FlightsScreen> {
                 hintText: '例: CI100, JL802',
                 labelText: 'Flight Number',
                 prefixIcon: const Icon(Icons.search),
-                suffixIcon: _isLoading 
-                  ? const Padding(
-                      padding: EdgeInsets.all(12.0),
-                      child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
-                    )
-                  : IconButton(
-                      icon: const Icon(Icons.send),
-                      onPressed: _searchFlight,
-                    ),
+                suffixIcon: _isLoading
+                    ? const Padding(
+                        padding: EdgeInsets.all(12.0),
+                        child: SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                      )
+                    : IconButton(
+                        icon: const Icon(Icons.send),
+                        onPressed: _searchFlight,
+                      ),
               ),
               onSubmitted: (_) => _searchFlight(),
             ),
@@ -84,13 +90,24 @@ class _FlightsScreenState extends ConsumerState<FlightsScreen> {
             padding: EdgeInsets.symmetric(horizontal: 16.0),
             child: Align(
               alignment: Alignment.centerLeft,
-              child: Text('我的航班 (即時資料來源：Aviationstack)', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.textMuted)),
+              child: Text(
+                '我的航班 (即時資料來源：Aviationstack)',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textMuted,
+                ),
+              ),
             ),
           ),
           const SizedBox(height: 8),
           Expanded(
             child: flights.isEmpty
-                ? const Center(child: Text('尚未加入任何航班', style: TextStyle(color: AppColors.textMuted)))
+                ? const Center(
+                    child: Text(
+                      '尚未加入任何航班',
+                      style: TextStyle(color: AppColors.textMuted),
+                    ),
+                  )
                 : ListView.builder(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                     itemCount: flights.length,
@@ -104,7 +121,9 @@ class _FlightsScreenState extends ConsumerState<FlightsScreen> {
                             motion: const ScrollMotion(),
                             children: [
                               SlidableAction(
-                                onPressed: (_) => ref.read(flightListProvider.notifier).removeFlight(flight.flightId),
+                                onPressed: (_) => ref
+                                    .read(flightListProvider.notifier)
+                                    .removeFlight(flight.flightId),
                                 backgroundColor: Colors.red,
                                 foregroundColor: Colors.white,
                                 icon: Icons.delete,
@@ -118,7 +137,7 @@ class _FlightsScreenState extends ConsumerState<FlightsScreen> {
                       );
                     },
                   ),
-          )
+          ),
         ],
       ),
     );
@@ -142,20 +161,28 @@ class FlightCard extends ConsumerWidget {
         quality: 80,
       );
 
-      final storageRef = FirebaseStorage.instance.ref().child('trips/${flight.tripId}/flights/${flight.flightId}_ticket.jpg');
-      
+      final storageRef = FirebaseStorage.instance.ref().child(
+        'trips/${flight.tripId}/flights/${flight.flightId}_ticket.jpg',
+      );
+
       final metadata = SettableMetadata(contentType: 'image/jpeg');
       await storageRef.putData(compressedBytes, metadata);
       final downloadUrl = await storageRef.getDownloadURL();
 
-      ref.read(flightListProvider.notifier).updateTicketImage(flight.flightId, downloadUrl);
-      
+      ref
+          .read(flightListProvider.notifier)
+          .updateTicketImage(flight.flightId, downloadUrl);
+
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('登機證上傳成功！')));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('登機證上傳成功！')));
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('上傳失敗: $e')));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('上傳失敗: $e')));
       }
     }
   }
@@ -167,7 +194,10 @@ class FlightCard extends ConsumerWidget {
         title: const Text('刪除票券'),
         content: const Text('確定要刪除這張電子票券嗎？'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('取消')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('取消'),
+          ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
             style: TextButton.styleFrom(foregroundColor: Colors.red),
@@ -178,9 +208,13 @@ class FlightCard extends ConsumerWidget {
     );
 
     if (confirmed == true) {
-      await ref.read(flightListProvider.notifier).updateTicketImage(flight.flightId, null);
+      await ref
+          .read(flightListProvider.notifier)
+          .updateTicketImage(flight.flightId, null);
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('票券已刪除')));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('票券已刪除')));
       }
     }
   }
@@ -209,15 +243,27 @@ class FlightCard extends ConsumerWidget {
               children: [
                 Text(
                   '✈️ ${flight.flightNumber}',
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                  ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.primary.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: Text('${flight.departureAirport} → ${flight.arrivalAirport}', style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold)),
+                  child: Text(
+                    '${flight.departureAirport} → ${flight.arrivalAirport}',
+                    style: const TextStyle(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -228,16 +274,34 @@ class FlightCard extends ConsumerWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Departure', style: TextStyle(color: AppColors.textMuted)),
-                    Text(dateFormat.format(flight.departureTime), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
+                    const Text(
+                      'Departure',
+                      style: TextStyle(color: AppColors.textMuted),
+                    ),
+                    Text(
+                      dateFormat.format(flight.departureTime),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 20,
+                      ),
+                    ),
                   ],
                 ),
                 const Icon(Icons.flight_takeoff, color: AppColors.textMuted),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    const Text('Arrival', style: TextStyle(color: AppColors.textMuted)),
-                    Text(dateFormat.format(flight.arrivalTime), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
+                    const Text(
+                      'Arrival',
+                      style: TextStyle(color: AppColors.textMuted),
+                    ),
+                    Text(
+                      dateFormat.format(flight.arrivalTime),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 20,
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -246,18 +310,38 @@ class FlightCard extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                 Text('Terminal: ${flight.terminal ?? '-'} (${flight.departureAirport})'),
-                 Text('Gate: ${flight.gate ?? '-'}'),
+                Text(
+                  'Terminal: ${flight.terminal ?? '-'} (${flight.departureAirport})',
+                ),
+                Text('Gate: ${flight.gate ?? '-'}'),
               ],
             ),
             const SizedBox(height: 4),
             Row(
               children: [
-                const Text('Status: ', style: TextStyle(color: AppColors.textMuted)),
-                const Text('Scheduled', style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold)),
+                const Text(
+                  'Status: ',
+                  style: TextStyle(color: AppColors.textMuted),
+                ),
+                const Text(
+                  'Scheduled',
+                  style: TextStyle(
+                    color: Colors.green,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 if (flight.departureTime.isBefore(DateTime.now())) ...[
-                   const Text(' • ', style: TextStyle(color: AppColors.textMuted)),
-                   const Text('Departed', style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold)),
+                  const Text(
+                    ' • ',
+                    style: TextStyle(color: AppColors.textMuted),
+                  ),
+                  const Text(
+                    'Departed',
+                    style: TextStyle(
+                      color: Colors.blue,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ],
               ],
             ),
@@ -273,18 +357,24 @@ class FlightCard extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('登機時間建議', style: TextStyle(fontWeight: FontWeight.bold)),
+                  const Text(
+                    '登機時間建議',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
                   const SizedBox(height: 4),
                   Text(
                     '機場抵達：${dateFormat.format(flight.departureTime.subtract(const Duration(hours: 2)))}\n'
                     '開始登機：${dateFormat.format(flight.departureTime.subtract(const Duration(minutes: 30)))}\n'
-                    '登機截止：${dateFormat.format(flight.departureTime.subtract(const Duration(minutes: 10)))}', 
-                    style: const TextStyle(color: AppColors.textMuted, height: 1.5)
+                    '登機截止：${dateFormat.format(flight.departureTime.subtract(const Duration(minutes: 10)))}',
+                    style: const TextStyle(
+                      color: AppColors.textMuted,
+                      height: 1.5,
+                    ),
                   ),
                 ],
               ),
             ),
-            
+
             if (flight.ticketImage != null) ...[
               const SizedBox(height: 16),
               GestureDetector(
@@ -315,7 +405,9 @@ class FlightCard extends ConsumerWidget {
                       onPressed: () => _deleteTicket(context, ref),
                       icon: const Icon(Icons.delete_outline, size: 18),
                       label: const Text('刪除'),
-                      style: OutlinedButton.styleFrom(foregroundColor: Colors.red),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.red,
+                      ),
                     ),
                   ),
                 ],
@@ -330,7 +422,7 @@ class FlightCard extends ConsumerWidget {
                   minimumSize: const Size(double.infinity, 48),
                 ),
               ),
-            ]
+            ],
           ],
         ),
       ),
@@ -363,10 +455,7 @@ class _ImageZoomDialogState extends State<_ImageZoomDialog> {
               child: RotatedBox(
                 quarterTurns: _rotation,
                 child: Center(
-                  child: Image.network(
-                    widget.imageUrl,
-                    fit: BoxFit.contain,
-                  ),
+                  child: Image.network(widget.imageUrl, fit: BoxFit.contain),
                 ),
               ),
             ),
@@ -384,7 +473,8 @@ class _ImageZoomDialogState extends State<_ImageZoomDialog> {
                 FloatingActionButton(
                   mini: true,
                   backgroundColor: Colors.white.withOpacity(0.3),
-                  onPressed: () => setState(() => _rotation = (_rotation + 1) % 4),
+                  onPressed: () =>
+                      setState(() => _rotation = (_rotation + 1) % 4),
                   child: const Icon(Icons.rotate_right, color: Colors.white),
                 ),
               ],

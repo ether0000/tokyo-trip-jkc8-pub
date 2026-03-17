@@ -19,6 +19,21 @@ sealed class DailyItinerary with _$DailyItinerary {
 }
 
 @freezed
+sealed class ItineraryTodo with _$ItineraryTodo {
+  @JsonSerializable(explicitToJson: true)
+  const factory ItineraryTodo({
+    required String id,
+    required String title,
+    String? assigneeId,
+    String? notes,
+    @Default(false) bool isCompleted,
+  }) = _ItineraryTodo;
+
+  factory ItineraryTodo.fromJson(Map<String, dynamic> json) =>
+      _$ItineraryTodoFromJson(json);
+}
+
+@freezed
 sealed class TravelEvent with _$TravelEvent {
   @JsonSerializable(explicitToJson: true)
   const factory TravelEvent({
@@ -36,6 +51,7 @@ sealed class TravelEvent with _$TravelEvent {
     required int orderIndex,
     String? lastEditedBy,
     DateTime? lastEditedAt,
+    @Default([]) List<ItineraryTodo> todos,
   }) = _TravelEvent;
 
   factory TravelEvent.fromJson(Map<String, dynamic> json) =>

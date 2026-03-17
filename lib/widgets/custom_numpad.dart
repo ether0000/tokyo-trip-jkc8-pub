@@ -48,8 +48,7 @@ class CustomNumPad extends StatelessWidget {
           if (exchangeRate != null)
             Container(
               margin: const EdgeInsets.only(bottom: 10),
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
                 color: AppColors.primaryDark.withOpacity(0.08),
                 borderRadius: BorderRadius.circular(50),
@@ -75,10 +74,17 @@ class CustomNumPad extends StatelessWidget {
             mainAxisSpacing: 8,
             crossAxisSpacing: 8,
             children: [
-              _buildBtn('1'), _buildBtn('2'), _buildBtn('3'),
-              _buildBtn('4'), _buildBtn('5'), _buildBtn('6'),
-              _buildBtn('7'), _buildBtn('8'), _buildBtn('9'),
-              _buildBtn('.'), _buildBtn('0'),
+              _buildBtn('1'),
+              _buildBtn('2'),
+              _buildBtn('3'),
+              _buildBtn('4'),
+              _buildBtn('5'),
+              _buildBtn('6'),
+              _buildBtn('7'),
+              _buildBtn('8'),
+              _buildBtn('9'),
+              _buildBtn('.'),
+              _buildBtn('0'),
               _buildBackspace(),
             ],
           ),
@@ -149,7 +155,10 @@ class CustomNumPad extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppColors.accent.withOpacity(0.3), width: 1),
+            border: Border.all(
+              color: AppColors.accent.withOpacity(0.3),
+              width: 1,
+            ),
           ),
           child: const Icon(
             Icons.backspace_outlined,

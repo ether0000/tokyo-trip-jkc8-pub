@@ -90,7 +90,8 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
           // Security Filter
           items = items
               .where(
-                (e) => e.type == ExpenseType.group || e.paidById == currentUserId,
+                (e) =>
+                    e.type == ExpenseType.group || e.paidById == currentUserId,
               )
               .toList();
 
@@ -118,7 +119,9 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                               onTap: () =>
                                   setState(() => _viewMode = ViewMode.group),
                               child: Container(
-                                padding: const EdgeInsets.symmetric(vertical: 8),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 8,
+                                ),
                                 decoration: BoxDecoration(
                                   color: _viewMode == ViewMode.group
                                       ? AppColors.primary
@@ -146,7 +149,9 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                               onTap: () =>
                                   setState(() => _viewMode = ViewMode.personal),
                               child: Container(
-                                padding: const EdgeInsets.symmetric(vertical: 8),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 8,
+                                ),
                                 decoration: BoxDecoration(
                                   color: _viewMode == ViewMode.personal
                                       ? AppColors.primary
@@ -261,7 +266,10 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                                 users.map((u) => u.id).toList(),
                                 users,
                               ),
-                              icon: const Icon(Icons.calculate_rounded, size: 16),
+                              icon: const Icon(
+                                Icons.calculate_rounded,
+                                size: 16,
+                              ),
                               label: const Text(
                                 '結算',
                                 style: TextStyle(fontSize: 13),
@@ -278,7 +286,10 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                 height: 48,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   children: [
                     _DateChip(
                       label: '全部',
@@ -287,7 +298,11 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                     ),
                     ...{
                       for (final item in state.items)
-                        DateTime(item.createdAt.year, item.createdAt.month, item.createdAt.day),
+                        DateTime(
+                          item.createdAt.year,
+                          item.createdAt.month,
+                          item.createdAt.day,
+                        ),
                     }.map(
                       (d) => _DateChip(
                         label: DateFormat('MM/dd').format(d),
@@ -307,7 +322,10 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                 height: 48,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   children: [
                     _DateChip(
                       label: '全部分類',
@@ -369,7 +387,8 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                             item: item,
                             payer: payer,
                             isMasked: isMasked,
-                            onEdit: () => _showEditExpense(context, ref, users, item),
+                            onEdit: () =>
+                                _showEditExpense(context, ref, users, item),
                           );
                         },
                       ),
@@ -396,7 +415,8 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
       builder: (_) => ExpenseFormSheet(
         rate: ref.read(expenseProvider).value?.exchangeRate ?? 0.215,
         users: users,
-        onSave: (item) => ref.read(expenseProvider.notifier).add(item, 'trip-001'),
+        onSave: (item) =>
+            ref.read(expenseProvider.notifier).add(item, 'trip-001'),
         currentUserId: ref.read(authProvider)?.id ?? 'Jenny',
       ),
     );
@@ -416,8 +436,10 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
         rate: ref.read(expenseProvider).value?.exchangeRate ?? 0.215,
         users: users,
         existing: existing,
-        onSave: (item) => ref.read(expenseProvider.notifier).updateItem(item, 'trip-001'),
-        onDelete: () => ref.read(expenseProvider.notifier).remove(existing.id, 'trip-001'),
+        onSave: (item) =>
+            ref.read(expenseProvider.notifier).updateItem(item, 'trip-001'),
+        onDelete: () =>
+            ref.read(expenseProvider.notifier).remove(existing.id, 'trip-001'),
         currentUserId: ref.read(authProvider)?.id ?? 'Jenny',
       ),
     );
@@ -603,10 +625,14 @@ class _ExpenseTile extends ConsumerWidget {
             CircleAvatar(
               radius: 20,
               backgroundColor: AppColors.primaryLight,
-              backgroundImage: (payer.avatarUrl != null && payer.avatarUrl!.startsWith('http'))
+              backgroundImage:
+                  (payer.avatarUrl != null &&
+                      payer.avatarUrl!.startsWith('http'))
                   ? NetworkImage(payer.avatarUrl!)
                   : null,
-              child: (payer.avatarUrl == null || !payer.avatarUrl!.startsWith('http'))
+              child:
+                  (payer.avatarUrl == null ||
+                      !payer.avatarUrl!.startsWith('http'))
                   ? Text(
                       payer.name.substring(0, 1),
                       style: const TextStyle(
@@ -668,11 +694,15 @@ class _ExpenseTile extends ConsumerWidget {
             const SizedBox(width: 4),
             IconButton(
               icon: Icon(
-                item.isSettled ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+                item.isSettled
+                    ? Icons.check_circle_rounded
+                    : Icons.radio_button_unchecked_rounded,
                 color: item.isSettled ? Colors.green : AppColors.textMuted,
                 size: 20,
               ),
-              onPressed: () => ref.read(expenseProvider.notifier).toggleSettled(item, 'trip-001'),
+              onPressed: () => ref
+                  .read(expenseProvider.notifier)
+                  .toggleSettled(item, 'trip-001'),
             ),
             const SizedBox(width: 4),
             IconButton(
@@ -744,8 +774,11 @@ class _ExpenseFormSheetState extends State<ExpenseFormSheet> {
         : widget.users.map<String>((u) => u.id as String).toList();
     _selectedDate = e?.createdAt ?? DateTime.now();
     _exchangeRate = e?.exchangeRate ?? widget.rate;
-    _type = e != null 
-        ? ExpenseType.values.firstWhere((t) => t.name.toUpperCase() == e.type.name.toUpperCase(), orElse: () => ExpenseType.group)
+    _type = e != null
+        ? ExpenseType.values.firstWhere(
+            (t) => t.name.toUpperCase() == e.type.name.toUpperCase(),
+            orElse: () => ExpenseType.group,
+          )
         : ExpenseType.group;
     _category = e?.category;
     _isSettled = e?.isSettled ?? false;
@@ -908,7 +941,17 @@ class _ExpenseFormSheetState extends State<ExpenseFormSheet> {
                   // 分類
                   _label('分類'),
                   DropdownButtonFormField<String>(
-                    value: ['Food', 'Transport', 'Shopping', 'Hotel', 'Tickets', 'Other'].contains(_category) ? _category : null,
+                    value:
+                        [
+                          'Food',
+                          'Transport',
+                          'Shopping',
+                          'Hotel',
+                          'Tickets',
+                          'Other',
+                        ].contains(_category)
+                        ? _category
+                        : null,
                     hint: const Text('選擇分類'),
                     decoration: InputDecoration(
                       contentPadding: const EdgeInsets.symmetric(
@@ -1206,7 +1249,8 @@ class _ExpenseFormSheetState extends State<ExpenseFormSheet> {
                             side: const BorderSide(color: AppColors.accent),
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16)),
+                              borderRadius: BorderRadius.circular(16),
+                            ),
                           ),
                         ),
                       ),
@@ -1280,8 +1324,7 @@ class _ExpenseFormSheetState extends State<ExpenseFormSheet> {
     }
 
     final item = Expense(
-      id: widget.existing?.id ??
-          'exp_${DateTime.now().millisecondsSinceEpoch}',
+      id: widget.existing?.id ?? 'exp_${DateTime.now().millisecondsSinceEpoch}',
       tripId: widget.existing?.tripId ?? 'trip-001',
       title: _titleCtrl.text.trim(),
       paidById: _paidById,

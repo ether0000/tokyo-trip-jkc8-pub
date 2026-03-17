@@ -60,6 +60,20 @@ class MockRepository {
             location: 'NRT',
             orderIndex: 0,
             notes: '準備換搭Skyliner',
+            todos: [
+              ItineraryTodo(
+                id: 't1',
+                title: '買 Skyliner 車票',
+                assigneeId: 'Jenny',
+                isCompleted: true,
+              ),
+              ItineraryTodo(
+                id: 't2',
+                title: '領取事先預訂的網卡',
+                assigneeId: 'Kiki',
+                isCompleted: false,
+              ),
+            ],
           ),
           TravelEvent(
             id: 'evt2',
@@ -69,6 +83,14 @@ class MockRepository {
             location: '淺草相鐵 Fresa Inn',
             orderIndex: 1,
             notes: '先放行李',
+            todos: [
+              ItineraryTodo(
+                id: 't3',
+                title: '寄放大行李',
+                assigneeId: 'Jenny',
+                isCompleted: true,
+              ),
+            ],
           ),
         ],
       ),

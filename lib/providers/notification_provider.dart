@@ -7,8 +7,7 @@ import 'package:tokyo_trip_planner/models/notification_model.dart' as app_notif;
 import 'package:tokyo_trip_planner/models/itinerary_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class NotificationNotifier
-    extends AsyncNotifier<List<app_notif.Notification>> {
+class NotificationNotifier extends AsyncNotifier<List<app_notif.Notification>> {
   Timer? _checkTimer;
   StreamSubscription? _subscription;
 
@@ -17,22 +16,32 @@ class NotificationNotifier
     print('DIAGNOSTIC: NotificationNotifier.build() starting...');
     final user = ref.watch(authProvider);
     if (user == null) {
-      print('DIAGNOSTIC: NotificationNotifier - USER IS NULL, returning empty list.');
+      print(
+        'DIAGNOSTIC: NotificationNotifier - USER IS NULL, returning empty list.',
+      );
       return [];
     }
-    print('DIAGNOSTIC: NotificationNotifier - USER IS FOUND: ${user.id} (${user.name})');
+    print(
+      'DIAGNOSTIC: NotificationNotifier - USER IS FOUND: ${user.id} (${user.name})',
+    );
 
     ref.onDispose(() {
-      print('DIAGNOSTIC: NotificationNotifier.onDispose() - Cleaning up timer/subscription');
+      print(
+        'DIAGNOSTIC: NotificationNotifier.onDispose() - Cleaning up timer/subscription',
+      );
       _checkTimer?.cancel();
       _subscription?.cancel();
     });
-    
+
     // Watch itinerary so we re-run check when data arrives
     ref.listen(itineraryProvider, (prev, next) {
-      print('DIAGNOSTIC: NotificationNotifier - ITINERARY CHANGE DETECTED. Status: ${next.runtimeType}');
+      print(
+        'DIAGNOSTIC: NotificationNotifier - ITINERARY CHANGE DETECTED. Status: ${next.runtimeType}',
+      );
       if (next.hasValue) {
-        print('DIAGNOSTIC: NotificationNotifier - Itinerary has value (${next.value?.length} items). Running scan.');
+        print(
+          'DIAGNOSTIC: NotificationNotifier - Itinerary has value (${next.value?.length} items). Running scan.',
+        );
         _checkForUpcomingEvents();
       }
     });
@@ -40,14 +49,16 @@ class NotificationNotifier
     // Watch settings to restart checker if window changes
     ref.listen(settingsProvider, (prev, next) {
       if (prev?.notificationWindow != next.notificationWindow) {
-        print('DIAGNOSTIC: NotificationNotifier - SETTINGS CHANGE DETECTED. Window: ${next.notificationWindow}');
+        print(
+          'DIAGNOSTIC: NotificationNotifier - SETTINGS CHANGE DETECTED. Window: ${next.notificationWindow}',
+        );
         _startEventChecker();
       }
     });
 
     // Start periodic timer
     _startEventChecker();
-    
+
     return _listenToFirestore(user.id);
   }
 
@@ -64,14 +75,18 @@ class NotificationNotifier
       print('DIAGNOSTIC: _checkForUpcomingEvents() SKIPPED - Not mounted');
       return;
     }
-    
+
     final itineraryState = ref.read(itineraryProvider);
     final itinerary = itineraryState.value ?? [];
-    
-    print('DIAGNOSTIC: SCANNER - Checking for user ${ref.read(authProvider)?.id}. Itinerary State: ${itineraryState.runtimeType}, Items: ${itinerary.length}');
+
+    print(
+      'DIAGNOSTIC: SCANNER - Checking for user ${ref.read(authProvider)?.id}. Itinerary State: ${itineraryState.runtimeType}, Items: ${itinerary.length}',
+    );
 
     if (itinerary.isEmpty) {
-      print('DIAGNOSTIC: SCANNER - Itinerary is empty (Loading: ${itineraryState.isLoading}), skipping scan.');
+      print(
+        'DIAGNOSTIC: SCANNER - Itinerary is empty (Loading: ${itineraryState.isLoading}), skipping scan.',
+      );
       return;
     }
 
@@ -82,13 +97,17 @@ class NotificationNotifier
     }
 
     final now = DateTime.now();
-    final targetWindowEnd = now.add(Duration(minutes: settings.notificationWindow));
+    final targetWindowEnd = now.add(
+      Duration(minutes: settings.notificationWindow),
+    );
 
     for (final event in itinerary) {
-      if (event.startTime.isAfter(now) && event.startTime.isBefore(targetWindowEnd)) {
+      if (event.startTime.isAfter(now) &&
+          event.startTime.isBefore(targetWindowEnd)) {
         final existingNotifications = state.value ?? [];
-        final alreadyNotified = existingNotifications.any((n) =>
-            n.type == 'event_reminder' && n.title.contains(event.title));
+        final alreadyNotified = existingNotifications.any(
+          (n) => n.type == 'event_reminder' && n.title.contains(event.title),
+        );
 
         if (!alreadyNotified) {
           print('CHECKER: Triggering notification for ${event.title}');
@@ -103,7 +122,8 @@ class NotificationNotifier
     if (user == null) return;
 
     final newNotif = app_notif.Notification(
-      notificationId: 'reminder_${event.id}_${DateTime.now().millisecondsSinceEpoch}',
+      notificationId:
+          'reminder_${event.id}_${DateTime.now().millisecondsSinceEpoch}',
       userId: user.id,
       type: 'event_reminder',
       title: '行程即將開始：${event.title}',
@@ -111,7 +131,9 @@ class NotificationNotifier
       isRead: false,
     );
 
-    await ref.read(firestoreServiceProvider).saveNotification(user.id, newNotif);
+    await ref
+        .read(firestoreServiceProvider)
+        .saveNotification(user.id, newNotif);
   }
 
   Future<List<app_notif.Notification>> _listenToFirestore(String userId) {
@@ -119,14 +141,19 @@ class NotificationNotifier
     final completer = Completer<List<app_notif.Notification>>();
 
     _subscription?.cancel();
-    _subscription = firestore.getUserNotifications(userId).listen((items) {
-      if (!ref.mounted) return;
-      state = AsyncValue.data(items);
-      if (!completer.isCompleted) completer.complete(items);
-    }, onError: (e) {
-      if (!ref.mounted) return;
-      if (!completer.isCompleted) completer.completeError(e);
-    });
+    _subscription = firestore
+        .getUserNotifications(userId)
+        .listen(
+          (items) {
+            if (!ref.mounted) return;
+            state = AsyncValue.data(items);
+            if (!completer.isCompleted) completer.complete(items);
+          },
+          onError: (e) {
+            if (!ref.mounted) return;
+            if (!completer.isCompleted) completer.completeError(e);
+          },
+        );
 
     return completer.future;
   }
@@ -156,6 +183,8 @@ class NotificationNotifier
   bool get hasUnread => (state.value ?? []).any((n) => !n.isRead);
 }
 
-final notificationProvider = AsyncNotifierProvider.autoDispose<
-    NotificationNotifier,
-    List<app_notif.Notification>>(NotificationNotifier.new);
+final notificationProvider =
+    AsyncNotifierProvider.autoDispose<
+      NotificationNotifier,
+      List<app_notif.Notification>
+    >(NotificationNotifier.new);

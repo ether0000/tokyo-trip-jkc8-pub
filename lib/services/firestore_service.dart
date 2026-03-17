@@ -15,7 +15,6 @@ import '../models/checklist_model.dart';
 import '../models/notification_model.dart';
 import '../models/shopping_item_model.dart';
 
-
 class FirestoreService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
   final FirebaseStorage _storage = FirebaseStorage.instance;
@@ -28,8 +27,11 @@ class FirestoreService {
   }
 
   Stream<User?> getUserStream(String userId) {
-    return _db.collection('users').doc(userId).snapshots().map((doc) =>
-        doc.exists ? User.fromJson(doc.data()!) : null);
+    return _db
+        .collection('users')
+        .doc(userId)
+        .snapshots()
+        .map((doc) => doc.exists ? User.fromJson(doc.data()!) : null);
   }
 
   Future<List<User>> getAllUsers() async {
@@ -38,31 +40,51 @@ class FirestoreService {
   }
 
   Stream<List<User>> getUsersStream() {
-    return _db.collection('users').snapshots().map((snaps) =>
-        snaps.docs.map((d) => User.fromJson(d.data())).toList());
+    return _db
+        .collection('users')
+        .snapshots()
+        .map(
+          (snaps) => snaps.docs.map((d) => User.fromJson(d.data())).toList(),
+        );
   }
 
   // 儲存使用者設定
   Future<void> saveUserSettings(String userId, UserSettings settings) async {
-    await _db.collection('users').doc(userId)
-        .collection('settings').doc('current').set(settings.toJson());
+    await _db
+        .collection('users')
+        .doc(userId)
+        .collection('settings')
+        .doc('current')
+        .set(settings.toJson());
   }
 
   Future<UserSettings?> getUserSettings(String userId) async {
-    final doc = await _db.collection('users').doc(userId)
-        .collection('settings').doc('current').get();
+    final doc = await _db
+        .collection('users')
+        .doc(userId)
+        .collection('settings')
+        .doc('current')
+        .get();
     return doc.exists ? UserSettings.fromJson(doc.data()!) : null;
   }
 
   // 密碼管理 (Mock Auth Persistence)
   Future<void> saveUserPassword(String userId, String password) async {
-    await _db.collection('users').doc(userId)
-        .collection('auth').doc('credentials').set({'password': password});
+    await _db
+        .collection('users')
+        .doc(userId)
+        .collection('auth')
+        .doc('credentials')
+        .set({'password': password});
   }
 
   Future<String?> getUserPassword(String userId) async {
-    final doc = await _db.collection('users').doc(userId)
-        .collection('auth').doc('credentials').get();
+    final doc = await _db
+        .collection('users')
+        .doc(userId)
+        .collection('auth')
+        .doc('credentials')
+        .get();
     if (!doc.exists) return null;
     final data = doc.data();
     return data?['password'] as String?;
@@ -95,8 +117,10 @@ class FirestoreService {
         .doc(tripId)
         .collection('bookmarks')
         .snapshots()
-        .map((snaps) =>
-            snaps.docs.map((d) => Bookmark.fromJson(d.data())).toList());
+        .map(
+          (snaps) =>
+              snaps.docs.map((d) => Bookmark.fromJson(d.data())).toList(),
+        );
   }
 
   // 行李清單 (ChecklistItems)
@@ -109,7 +133,10 @@ class FirestoreService {
         .set(item.toJson());
   }
 
-  Future<void> deleteChecklistItem(String tripId, String checklistItemId) async {
+  Future<void> deleteChecklistItem(
+    String tripId,
+    String checklistItemId,
+  ) async {
     await _db
         .collection('trips')
         .doc(tripId)
@@ -124,21 +151,39 @@ class FirestoreService {
         .doc(tripId)
         .collection('checklists')
         .snapshots()
-        .map((snaps) =>
-            snaps.docs.map((d) => ChecklistItem.fromJson(d.data())).toList());
+        .map(
+          (snaps) =>
+              snaps.docs.map((d) => ChecklistItem.fromJson(d.data())).toList(),
+        );
   }
 
   // 系統通知
   Stream<List<Notification>> getUserNotifications(String userId) {
-    print('DIAGNOSTIC: FirestoreService.getUserNotifications calling for $userId');
-    return _db.collection('users').doc(userId)
-        .collection('notifications').orderBy('time', descending: true)
-        .snapshots().map((snaps) => snaps.docs.map((d) => Notification.fromJson(d.data())).toList());
+    print(
+      'DIAGNOSTIC: FirestoreService.getUserNotifications calling for $userId',
+    );
+    return _db
+        .collection('users')
+        .doc(userId)
+        .collection('notifications')
+        .orderBy('time', descending: true)
+        .snapshots()
+        .map(
+          (snaps) =>
+              snaps.docs.map((d) => Notification.fromJson(d.data())).toList(),
+        );
   }
 
-  Future<void> saveNotification(String userId, Notification notification) async {
-    await _db.collection('users').doc(userId)
-        .collection('notifications').doc(notification.notificationId).set(notification.toJson());
+  Future<void> saveNotification(
+    String userId,
+    Notification notification,
+  ) async {
+    await _db
+        .collection('users')
+        .doc(userId)
+        .collection('notifications')
+        .doc(notification.notificationId)
+        .set(notification.toJson());
   }
 
   // ────── Trip & Members ──────
@@ -158,7 +203,7 @@ class FirestoreService {
     if (!doc.exists) throw Exception('Trip not found');
     final data = doc.data()!;
     final memberIds = List<String>.from(data['memberIds'] ?? []);
-    
+
     List<User> members = [];
     for (String uid in memberIds) {
       final userDoc = await _db.collection('users').doc(uid).get();
@@ -179,124 +224,232 @@ class FirestoreService {
 
   // Itineraries
   Future<void> saveItinerary(String tripId, DailyItinerary itinerary) async {
-    await _db.collection('trips').doc(tripId)
-        .collection('itineraries').doc(itinerary.id).set(itinerary.toJson());
+    await _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('itineraries')
+        .doc(itinerary.id)
+        .set(itinerary.toJson());
   }
 
   Future<void> deleteItinerary(String tripId, String dayId) async {
-    await _db.collection('trips').doc(tripId)
-        .collection('itineraries').doc(dayId).delete();
+    await _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('itineraries')
+        .doc(dayId)
+        .delete();
   }
 
   Stream<List<DailyItinerary>> getItineraries(String tripId) {
     print('DIAGNOSTIC: FirestoreService.getItineraries calling for $tripId');
-    return _db.collection('trips').doc(tripId)
-        .collection('itineraries').orderBy('date')
-        .snapshots().map((snaps) => snaps.docs.map((d) => DailyItinerary.fromJson(d.data())).toList());
+    return _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('itineraries')
+        .orderBy('date')
+        .snapshots()
+        .map(
+          (snaps) =>
+              snaps.docs.map((d) => DailyItinerary.fromJson(d.data())).toList(),
+        );
   }
 
-  Future<DailyItinerary?> getDetailItinerary(String tripId, String dayId) async {
-    final doc = await _db.collection('trips').doc(tripId)
-        .collection('itineraries').doc(dayId).get();
+  Future<DailyItinerary?> getDetailItinerary(
+    String tripId,
+    String dayId,
+  ) async {
+    final doc = await _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('itineraries')
+        .doc(dayId)
+        .get();
     return doc.exists ? DailyItinerary.fromJson(doc.data()!) : null;
   }
 
   // Expenses
   Future<void> saveExpense(String tripId, Expense expense) async {
-    await _db.collection('trips').doc(tripId)
-        .collection('expenses').doc(expense.id).set(expense.toJson());
+    await _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('expenses')
+        .doc(expense.id)
+        .set(expense.toJson());
   }
 
   Stream<List<Expense>> getExpenses(String tripId) {
-    return _db.collection('trips').doc(tripId)
-        .collection('expenses').orderBy('createdAt', descending: false)
-        .snapshots().map((snaps) => snaps.docs.map((d) => Expense.fromJson(d.data())).toList());
+    return _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('expenses')
+        .orderBy('createdAt', descending: false)
+        .snapshots()
+        .map(
+          (snaps) => snaps.docs.map((d) => Expense.fromJson(d.data())).toList(),
+        );
   }
 
   // 刪除記帳
   Future<void> deleteExpense(String tripId, String expenseId) async {
-    await _db.collection('trips').doc(tripId)
-        .collection('expenses').doc(expenseId).delete();
+    await _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('expenses')
+        .doc(expenseId)
+        .delete();
   }
 
   // Vouchers / Flights / Hotels
   Future<void> saveVoucher(String tripId, Voucher voucher) async {
-    await _db.collection('trips').doc(tripId)
-        .collection('vouchers').doc(voucher.id).set(voucher.toJson());
+    await _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('vouchers')
+        .doc(voucher.id)
+        .set(voucher.toJson());
   }
 
   Stream<List<Voucher>> getVouchers(String tripId) {
-    return _db.collection('trips').doc(tripId)
-        .collection('vouchers').orderBy('uploadedAt', descending: true)
-        .snapshots().map((snaps) => snaps.docs.map((d) => Voucher.fromJson(d.data())).toList());
+    return _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('vouchers')
+        .orderBy('uploadedAt', descending: true)
+        .snapshots()
+        .map(
+          (snaps) => snaps.docs.map((d) => Voucher.fromJson(d.data())).toList(),
+        );
   }
 
   Future<void> deleteVoucher(String tripId, String voucherId) async {
-    await _db.collection('trips').doc(tripId)
-        .collection('vouchers').doc(voucherId).delete();
+    await _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('vouchers')
+        .doc(voucherId)
+        .delete();
   }
 
   Future<void> saveFlight(String tripId, Flight flight) async {
-    await _db.collection('trips').doc(tripId)
-        .collection('flights').doc(flight.flightId).set(flight.toJson());
+    await _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('flights')
+        .doc(flight.flightId)
+        .set(flight.toJson());
   }
 
   Future<void> deleteFlight(String tripId, String flightId) async {
-    await _db.collection('trips').doc(tripId)
-        .collection('flights').doc(flightId).delete();
+    await _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('flights')
+        .doc(flightId)
+        .delete();
   }
 
   Stream<List<Flight>> getFlights(String tripId) {
-    return _db.collection('trips').doc(tripId)
-        .collection('flights').snapshots().map((snaps) =>
-            snaps.docs.map((d) => Flight.fromJson(d.data())).toList());
+    return _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('flights')
+        .snapshots()
+        .map(
+          (snaps) => snaps.docs.map((d) => Flight.fromJson(d.data())).toList(),
+        );
   }
 
   Future<void> saveHotel(String tripId, Hotel hotel) async {
-    await _db.collection('trips').doc(tripId)
-        .collection('hotels').doc(hotel.hotelId).set(hotel.toJson());
+    await _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('hotels')
+        .doc(hotel.hotelId)
+        .set(hotel.toJson());
+  }
+
+  Future<void> deleteHotel(String tripId, String hotelId) async {
+    await _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('hotels')
+        .doc(hotelId)
+        .delete();
+  }
+
+  Stream<List<Hotel>> getHotels(String tripId) {
+    return _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('hotels')
+        .orderBy('checkIn')
+        .snapshots()
+        .map(
+          (snaps) => snaps.docs.map((d) => Hotel.fromJson(d.data())).toList(),
+        );
   }
 
   // Shopping Items
   Future<void> saveShoppingItem(String tripId, ShoppingItem item) async {
-    await _db.collection('trips').doc(tripId)
-        .collection('shopping').doc(item.id).set(item.toJson());
+    await _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('shopping')
+        .doc(item.id)
+        .set(item.toJson());
   }
 
   Stream<List<ShoppingItem>> getShoppingItems(String tripId) {
-    return _db.collection('trips').doc(tripId)
-        .collection('shopping').orderBy('createdAt', descending: false)
-        .snapshots().map((snaps) => snaps.docs.map((d) => ShoppingItem.fromJson(d.data())).toList());
+    return _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('shopping')
+        .orderBy('createdAt', descending: false)
+        .snapshots()
+        .map(
+          (snaps) =>
+              snaps.docs.map((d) => ShoppingItem.fromJson(d.data())).toList(),
+        );
   }
 
   Future<void> deleteShoppingItem(String tripId, String itemId) async {
-    await _db.collection('trips').doc(tripId)
-        .collection('shopping').doc(itemId).delete();
+    await _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('shopping')
+        .doc(itemId)
+        .delete();
   }
 
   // ────── Storage ──────
 
-
-  Future<Map<String, String>> uploadVoucherFile(String tripId, String voucherId, List<int> bytes, String extension) async {
+  Future<Map<String, String>> uploadVoucherFile(
+    String tripId,
+    String voucherId,
+    List<int> bytes,
+    String extension,
+  ) async {
     final path = 'trips/$tripId/vouchers/$voucherId.$extension';
     final ref = _storage.ref().child(path);
-    
+
     await ref.putData(Uint8List.fromList(bytes));
     final url = await ref.getDownloadURL();
-    
-    return {
-      'url': url,
-      'path': path,
-    };
+
+    return {'url': url, 'path': path};
   }
 
-  Future<String> uploadAvatar(String userId, List<int> bytes, String extension) async {
+  Future<String> uploadAvatar(
+    String userId,
+    List<int> bytes,
+    String extension,
+  ) async {
     final path = 'users/$userId/avatar.$extension';
     final ref = _storage.ref().child(path);
-    
+
     await ref.putData(Uint8List.fromList(bytes));
     final url = await ref.getDownloadURL();
-    
+
     return url;
   }
 }

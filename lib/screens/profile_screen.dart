@@ -126,10 +126,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             user.avatarUrl!.startsWith('http')
                         ? NetworkImage(user.avatarUrl!)
                         : null,
-                    onBackgroundImageError: (user.avatarUrl != null && user.avatarUrl!.startsWith('http'))
-                        ? (exception, stackTrace) => print('Avatar error: $exception')
+                    onBackgroundImageError:
+                        (user.avatarUrl != null &&
+                            user.avatarUrl!.startsWith('http'))
+                        ? (exception, stackTrace) =>
+                              print('Avatar error: $exception')
                         : null,
-                    child: (user.avatarUrl == null || user.avatarUrl!.isEmpty || !user.avatarUrl!.startsWith('http'))
+                    child:
+                        (user.avatarUrl == null ||
+                            user.avatarUrl!.isEmpty ||
+                            !user.avatarUrl!.startsWith('http'))
                         ? Text(
                             user.name.substring(0, 1),
                             style: const TextStyle(fontSize: 40),

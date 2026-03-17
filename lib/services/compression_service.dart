@@ -18,7 +18,9 @@ class CompressionService {
   /// Returns a compressed [XFile] if needed, original if already supported.
   /// Returns null on failure or unsupported-on-web (caller shows error).
   static Future<XFile?> processFile(XFile file) async {
-    final ext = CompressionService.ext(file.name.isNotEmpty ? file.name : file.path);
+    final ext = CompressionService.ext(
+      file.name.isNotEmpty ? file.name : file.path,
+    );
 
     if (_unsupportedFormats.contains(ext)) {
       if (kIsWeb) return null; // Signal: unsupported on web

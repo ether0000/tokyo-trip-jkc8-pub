@@ -22,17 +22,28 @@ class TripMembersScreen extends ConsumerWidget {
             return ListTile(
               leading: CircleAvatar(
                 backgroundColor: AppColors.secondaryLight,
-                backgroundImage: member.avatarUrl != null && member.avatarUrl!.startsWith('http') 
-                    ? NetworkImage(member.avatarUrl!) 
+                backgroundImage:
+                    member.avatarUrl != null &&
+                        member.avatarUrl!.startsWith('http')
+                    ? NetworkImage(member.avatarUrl!)
                     : null,
-                onBackgroundImageError: (member.avatarUrl != null && member.avatarUrl!.startsWith('http'))
-                    ? (exception, stackTrace) => print('Avatar error: $exception')
+                onBackgroundImageError:
+                    (member.avatarUrl != null &&
+                        member.avatarUrl!.startsWith('http'))
+                    ? (exception, stackTrace) =>
+                          print('Avatar error: $exception')
                     : null,
                 child: (member.avatarUrl == null || member.avatarUrl!.isEmpty)
-                    ? Text(member.name.substring(0, 1), style: const TextStyle(color: Colors.white))
+                    ? Text(
+                        member.name.substring(0, 1),
+                        style: const TextStyle(color: Colors.white),
+                      )
                     : null,
               ),
-              title: Text(member.name, style: const TextStyle(fontWeight: FontWeight.bold)),
+              title: Text(
+                member.name,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
               subtitle: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

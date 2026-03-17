@@ -288,9 +288,278 @@ as List<TravelEvent>,
 
 
 /// @nodoc
+mixin _$ItineraryTodo {
+
+ String get id; String get title; String? get assigneeId; String? get notes; bool get isCompleted;
+/// Create a copy of ItineraryTodo
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ItineraryTodoCopyWith<ItineraryTodo> get copyWith => _$ItineraryTodoCopyWithImpl<ItineraryTodo>(this as ItineraryTodo, _$identity);
+
+  /// Serializes this ItineraryTodo to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ItineraryTodo&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.assigneeId, assigneeId) || other.assigneeId == assigneeId)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.isCompleted, isCompleted) || other.isCompleted == isCompleted));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,title,assigneeId,notes,isCompleted);
+
+@override
+String toString() {
+  return 'ItineraryTodo(id: $id, title: $title, assigneeId: $assigneeId, notes: $notes, isCompleted: $isCompleted)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ItineraryTodoCopyWith<$Res>  {
+  factory $ItineraryTodoCopyWith(ItineraryTodo value, $Res Function(ItineraryTodo) _then) = _$ItineraryTodoCopyWithImpl;
+@useResult
+$Res call({
+ String id, String title, String? assigneeId, String? notes, bool isCompleted
+});
+
+
+
+
+}
+/// @nodoc
+class _$ItineraryTodoCopyWithImpl<$Res>
+    implements $ItineraryTodoCopyWith<$Res> {
+  _$ItineraryTodoCopyWithImpl(this._self, this._then);
+
+  final ItineraryTodo _self;
+  final $Res Function(ItineraryTodo) _then;
+
+/// Create a copy of ItineraryTodo
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? assigneeId = freezed,Object? notes = freezed,Object? isCompleted = null,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,assigneeId: freezed == assigneeId ? _self.assigneeId : assigneeId // ignore: cast_nullable_to_non_nullable
+as String?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String?,isCompleted: null == isCompleted ? _self.isCompleted : isCompleted // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ItineraryTodo].
+extension ItineraryTodoPatterns on ItineraryTodo {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ItineraryTodo value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ItineraryTodo() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ItineraryTodo value)  $default,){
+final _that = this;
+switch (_that) {
+case _ItineraryTodo():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ItineraryTodo value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ItineraryTodo() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String? assigneeId,  String? notes,  bool isCompleted)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ItineraryTodo() when $default != null:
+return $default(_that.id,_that.title,_that.assigneeId,_that.notes,_that.isCompleted);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String? assigneeId,  String? notes,  bool isCompleted)  $default,) {final _that = this;
+switch (_that) {
+case _ItineraryTodo():
+return $default(_that.id,_that.title,_that.assigneeId,_that.notes,_that.isCompleted);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String? assigneeId,  String? notes,  bool isCompleted)?  $default,) {final _that = this;
+switch (_that) {
+case _ItineraryTodo() when $default != null:
+return $default(_that.id,_that.title,_that.assigneeId,_that.notes,_that.isCompleted);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _ItineraryTodo implements ItineraryTodo {
+  const _ItineraryTodo({required this.id, required this.title, this.assigneeId, this.notes, this.isCompleted = false});
+  factory _ItineraryTodo.fromJson(Map<String, dynamic> json) => _$ItineraryTodoFromJson(json);
+
+@override final  String id;
+@override final  String title;
+@override final  String? assigneeId;
+@override final  String? notes;
+@override@JsonKey() final  bool isCompleted;
+
+/// Create a copy of ItineraryTodo
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ItineraryTodoCopyWith<_ItineraryTodo> get copyWith => __$ItineraryTodoCopyWithImpl<_ItineraryTodo>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ItineraryTodoToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ItineraryTodo&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.assigneeId, assigneeId) || other.assigneeId == assigneeId)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.isCompleted, isCompleted) || other.isCompleted == isCompleted));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,title,assigneeId,notes,isCompleted);
+
+@override
+String toString() {
+  return 'ItineraryTodo(id: $id, title: $title, assigneeId: $assigneeId, notes: $notes, isCompleted: $isCompleted)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ItineraryTodoCopyWith<$Res> implements $ItineraryTodoCopyWith<$Res> {
+  factory _$ItineraryTodoCopyWith(_ItineraryTodo value, $Res Function(_ItineraryTodo) _then) = __$ItineraryTodoCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String title, String? assigneeId, String? notes, bool isCompleted
+});
+
+
+
+
+}
+/// @nodoc
+class __$ItineraryTodoCopyWithImpl<$Res>
+    implements _$ItineraryTodoCopyWith<$Res> {
+  __$ItineraryTodoCopyWithImpl(this._self, this._then);
+
+  final _ItineraryTodo _self;
+  final $Res Function(_ItineraryTodo) _then;
+
+/// Create a copy of ItineraryTodo
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? assigneeId = freezed,Object? notes = freezed,Object? isCompleted = null,}) {
+  return _then(_ItineraryTodo(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,assigneeId: freezed == assigneeId ? _self.assigneeId : assigneeId // ignore: cast_nullable_to_non_nullable
+as String?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String?,isCompleted: null == isCompleted ? _self.isCompleted : isCompleted // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$TravelEvent {
 
- String get id; DateTime get startTime; DateTime get endTime; String get title; String get location; bool get isAnytime; String? get placeId; double? get lat; double? get lng; String? get googleMapUrl; String? get notes; int get orderIndex; String? get lastEditedBy; DateTime? get lastEditedAt;
+ String get id; DateTime get startTime; DateTime get endTime; String get title; String get location; bool get isAnytime; String? get placeId; double? get lat; double? get lng; String? get googleMapUrl; String? get notes; int get orderIndex; String? get lastEditedBy; DateTime? get lastEditedAt; List<ItineraryTodo> get todos;
 /// Create a copy of TravelEvent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -303,16 +572,16 @@ $TravelEventCopyWith<TravelEvent> get copyWith => _$TravelEventCopyWithImpl<Trav
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TravelEvent&&(identical(other.id, id) || other.id == id)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.title, title) || other.title == title)&&(identical(other.location, location) || other.location == location)&&(identical(other.isAnytime, isAnytime) || other.isAnytime == isAnytime)&&(identical(other.placeId, placeId) || other.placeId == placeId)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lng, lng) || other.lng == lng)&&(identical(other.googleMapUrl, googleMapUrl) || other.googleMapUrl == googleMapUrl)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.orderIndex, orderIndex) || other.orderIndex == orderIndex)&&(identical(other.lastEditedBy, lastEditedBy) || other.lastEditedBy == lastEditedBy)&&(identical(other.lastEditedAt, lastEditedAt) || other.lastEditedAt == lastEditedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TravelEvent&&(identical(other.id, id) || other.id == id)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.title, title) || other.title == title)&&(identical(other.location, location) || other.location == location)&&(identical(other.isAnytime, isAnytime) || other.isAnytime == isAnytime)&&(identical(other.placeId, placeId) || other.placeId == placeId)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lng, lng) || other.lng == lng)&&(identical(other.googleMapUrl, googleMapUrl) || other.googleMapUrl == googleMapUrl)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.orderIndex, orderIndex) || other.orderIndex == orderIndex)&&(identical(other.lastEditedBy, lastEditedBy) || other.lastEditedBy == lastEditedBy)&&(identical(other.lastEditedAt, lastEditedAt) || other.lastEditedAt == lastEditedAt)&&const DeepCollectionEquality().equals(other.todos, todos));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,startTime,endTime,title,location,isAnytime,placeId,lat,lng,googleMapUrl,notes,orderIndex,lastEditedBy,lastEditedAt);
+int get hashCode => Object.hash(runtimeType,id,startTime,endTime,title,location,isAnytime,placeId,lat,lng,googleMapUrl,notes,orderIndex,lastEditedBy,lastEditedAt,const DeepCollectionEquality().hash(todos));
 
 @override
 String toString() {
-  return 'TravelEvent(id: $id, startTime: $startTime, endTime: $endTime, title: $title, location: $location, isAnytime: $isAnytime, placeId: $placeId, lat: $lat, lng: $lng, googleMapUrl: $googleMapUrl, notes: $notes, orderIndex: $orderIndex, lastEditedBy: $lastEditedBy, lastEditedAt: $lastEditedAt)';
+  return 'TravelEvent(id: $id, startTime: $startTime, endTime: $endTime, title: $title, location: $location, isAnytime: $isAnytime, placeId: $placeId, lat: $lat, lng: $lng, googleMapUrl: $googleMapUrl, notes: $notes, orderIndex: $orderIndex, lastEditedBy: $lastEditedBy, lastEditedAt: $lastEditedAt, todos: $todos)';
 }
 
 
@@ -323,7 +592,7 @@ abstract mixin class $TravelEventCopyWith<$Res>  {
   factory $TravelEventCopyWith(TravelEvent value, $Res Function(TravelEvent) _then) = _$TravelEventCopyWithImpl;
 @useResult
 $Res call({
- String id, DateTime startTime, DateTime endTime, String title, String location, bool isAnytime, String? placeId, double? lat, double? lng, String? googleMapUrl, String? notes, int orderIndex, String? lastEditedBy, DateTime? lastEditedAt
+ String id, DateTime startTime, DateTime endTime, String title, String location, bool isAnytime, String? placeId, double? lat, double? lng, String? googleMapUrl, String? notes, int orderIndex, String? lastEditedBy, DateTime? lastEditedAt, List<ItineraryTodo> todos
 });
 
 
@@ -340,7 +609,7 @@ class _$TravelEventCopyWithImpl<$Res>
 
 /// Create a copy of TravelEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? startTime = null,Object? endTime = null,Object? title = null,Object? location = null,Object? isAnytime = null,Object? placeId = freezed,Object? lat = freezed,Object? lng = freezed,Object? googleMapUrl = freezed,Object? notes = freezed,Object? orderIndex = null,Object? lastEditedBy = freezed,Object? lastEditedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? startTime = null,Object? endTime = null,Object? title = null,Object? location = null,Object? isAnytime = null,Object? placeId = freezed,Object? lat = freezed,Object? lng = freezed,Object? googleMapUrl = freezed,Object? notes = freezed,Object? orderIndex = null,Object? lastEditedBy = freezed,Object? lastEditedAt = freezed,Object? todos = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,startTime: null == startTime ? _self.startTime : startTime // ignore: cast_nullable_to_non_nullable
@@ -356,7 +625,8 @@ as String?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullabl
 as String?,orderIndex: null == orderIndex ? _self.orderIndex : orderIndex // ignore: cast_nullable_to_non_nullable
 as int,lastEditedBy: freezed == lastEditedBy ? _self.lastEditedBy : lastEditedBy // ignore: cast_nullable_to_non_nullable
 as String?,lastEditedAt: freezed == lastEditedAt ? _self.lastEditedAt : lastEditedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as DateTime?,todos: null == todos ? _self.todos : todos // ignore: cast_nullable_to_non_nullable
+as List<ItineraryTodo>,
   ));
 }
 
@@ -438,10 +708,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  DateTime startTime,  DateTime endTime,  String title,  String location,  bool isAnytime,  String? placeId,  double? lat,  double? lng,  String? googleMapUrl,  String? notes,  int orderIndex,  String? lastEditedBy,  DateTime? lastEditedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  DateTime startTime,  DateTime endTime,  String title,  String location,  bool isAnytime,  String? placeId,  double? lat,  double? lng,  String? googleMapUrl,  String? notes,  int orderIndex,  String? lastEditedBy,  DateTime? lastEditedAt,  List<ItineraryTodo> todos)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TravelEvent() when $default != null:
-return $default(_that.id,_that.startTime,_that.endTime,_that.title,_that.location,_that.isAnytime,_that.placeId,_that.lat,_that.lng,_that.googleMapUrl,_that.notes,_that.orderIndex,_that.lastEditedBy,_that.lastEditedAt);case _:
+return $default(_that.id,_that.startTime,_that.endTime,_that.title,_that.location,_that.isAnytime,_that.placeId,_that.lat,_that.lng,_that.googleMapUrl,_that.notes,_that.orderIndex,_that.lastEditedBy,_that.lastEditedAt,_that.todos);case _:
   return orElse();
 
 }
@@ -459,10 +729,10 @@ return $default(_that.id,_that.startTime,_that.endTime,_that.title,_that.locatio
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  DateTime startTime,  DateTime endTime,  String title,  String location,  bool isAnytime,  String? placeId,  double? lat,  double? lng,  String? googleMapUrl,  String? notes,  int orderIndex,  String? lastEditedBy,  DateTime? lastEditedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  DateTime startTime,  DateTime endTime,  String title,  String location,  bool isAnytime,  String? placeId,  double? lat,  double? lng,  String? googleMapUrl,  String? notes,  int orderIndex,  String? lastEditedBy,  DateTime? lastEditedAt,  List<ItineraryTodo> todos)  $default,) {final _that = this;
 switch (_that) {
 case _TravelEvent():
-return $default(_that.id,_that.startTime,_that.endTime,_that.title,_that.location,_that.isAnytime,_that.placeId,_that.lat,_that.lng,_that.googleMapUrl,_that.notes,_that.orderIndex,_that.lastEditedBy,_that.lastEditedAt);}
+return $default(_that.id,_that.startTime,_that.endTime,_that.title,_that.location,_that.isAnytime,_that.placeId,_that.lat,_that.lng,_that.googleMapUrl,_that.notes,_that.orderIndex,_that.lastEditedBy,_that.lastEditedAt,_that.todos);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -476,10 +746,10 @@ return $default(_that.id,_that.startTime,_that.endTime,_that.title,_that.locatio
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  DateTime startTime,  DateTime endTime,  String title,  String location,  bool isAnytime,  String? placeId,  double? lat,  double? lng,  String? googleMapUrl,  String? notes,  int orderIndex,  String? lastEditedBy,  DateTime? lastEditedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  DateTime startTime,  DateTime endTime,  String title,  String location,  bool isAnytime,  String? placeId,  double? lat,  double? lng,  String? googleMapUrl,  String? notes,  int orderIndex,  String? lastEditedBy,  DateTime? lastEditedAt,  List<ItineraryTodo> todos)?  $default,) {final _that = this;
 switch (_that) {
 case _TravelEvent() when $default != null:
-return $default(_that.id,_that.startTime,_that.endTime,_that.title,_that.location,_that.isAnytime,_that.placeId,_that.lat,_that.lng,_that.googleMapUrl,_that.notes,_that.orderIndex,_that.lastEditedBy,_that.lastEditedAt);case _:
+return $default(_that.id,_that.startTime,_that.endTime,_that.title,_that.location,_that.isAnytime,_that.placeId,_that.lat,_that.lng,_that.googleMapUrl,_that.notes,_that.orderIndex,_that.lastEditedBy,_that.lastEditedAt,_that.todos);case _:
   return null;
 
 }
@@ -491,7 +761,7 @@ return $default(_that.id,_that.startTime,_that.endTime,_that.title,_that.locatio
 
 @JsonSerializable(explicitToJson: true)
 class _TravelEvent implements TravelEvent {
-  const _TravelEvent({required this.id, required this.startTime, required this.endTime, required this.title, required this.location, this.isAnytime = false, this.placeId, this.lat, this.lng, this.googleMapUrl, this.notes, required this.orderIndex, this.lastEditedBy, this.lastEditedAt});
+  const _TravelEvent({required this.id, required this.startTime, required this.endTime, required this.title, required this.location, this.isAnytime = false, this.placeId, this.lat, this.lng, this.googleMapUrl, this.notes, required this.orderIndex, this.lastEditedBy, this.lastEditedAt, final  List<ItineraryTodo> todos = const []}): _todos = todos;
   factory _TravelEvent.fromJson(Map<String, dynamic> json) => _$TravelEventFromJson(json);
 
 @override final  String id;
@@ -508,6 +778,13 @@ class _TravelEvent implements TravelEvent {
 @override final  int orderIndex;
 @override final  String? lastEditedBy;
 @override final  DateTime? lastEditedAt;
+ final  List<ItineraryTodo> _todos;
+@override@JsonKey() List<ItineraryTodo> get todos {
+  if (_todos is EqualUnmodifiableListView) return _todos;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_todos);
+}
+
 
 /// Create a copy of TravelEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -522,16 +799,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TravelEvent&&(identical(other.id, id) || other.id == id)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.title, title) || other.title == title)&&(identical(other.location, location) || other.location == location)&&(identical(other.isAnytime, isAnytime) || other.isAnytime == isAnytime)&&(identical(other.placeId, placeId) || other.placeId == placeId)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lng, lng) || other.lng == lng)&&(identical(other.googleMapUrl, googleMapUrl) || other.googleMapUrl == googleMapUrl)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.orderIndex, orderIndex) || other.orderIndex == orderIndex)&&(identical(other.lastEditedBy, lastEditedBy) || other.lastEditedBy == lastEditedBy)&&(identical(other.lastEditedAt, lastEditedAt) || other.lastEditedAt == lastEditedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TravelEvent&&(identical(other.id, id) || other.id == id)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.title, title) || other.title == title)&&(identical(other.location, location) || other.location == location)&&(identical(other.isAnytime, isAnytime) || other.isAnytime == isAnytime)&&(identical(other.placeId, placeId) || other.placeId == placeId)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lng, lng) || other.lng == lng)&&(identical(other.googleMapUrl, googleMapUrl) || other.googleMapUrl == googleMapUrl)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.orderIndex, orderIndex) || other.orderIndex == orderIndex)&&(identical(other.lastEditedBy, lastEditedBy) || other.lastEditedBy == lastEditedBy)&&(identical(other.lastEditedAt, lastEditedAt) || other.lastEditedAt == lastEditedAt)&&const DeepCollectionEquality().equals(other._todos, _todos));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,startTime,endTime,title,location,isAnytime,placeId,lat,lng,googleMapUrl,notes,orderIndex,lastEditedBy,lastEditedAt);
+int get hashCode => Object.hash(runtimeType,id,startTime,endTime,title,location,isAnytime,placeId,lat,lng,googleMapUrl,notes,orderIndex,lastEditedBy,lastEditedAt,const DeepCollectionEquality().hash(_todos));
 
 @override
 String toString() {
-  return 'TravelEvent(id: $id, startTime: $startTime, endTime: $endTime, title: $title, location: $location, isAnytime: $isAnytime, placeId: $placeId, lat: $lat, lng: $lng, googleMapUrl: $googleMapUrl, notes: $notes, orderIndex: $orderIndex, lastEditedBy: $lastEditedBy, lastEditedAt: $lastEditedAt)';
+  return 'TravelEvent(id: $id, startTime: $startTime, endTime: $endTime, title: $title, location: $location, isAnytime: $isAnytime, placeId: $placeId, lat: $lat, lng: $lng, googleMapUrl: $googleMapUrl, notes: $notes, orderIndex: $orderIndex, lastEditedBy: $lastEditedBy, lastEditedAt: $lastEditedAt, todos: $todos)';
 }
 
 
@@ -542,7 +819,7 @@ abstract mixin class _$TravelEventCopyWith<$Res> implements $TravelEventCopyWith
   factory _$TravelEventCopyWith(_TravelEvent value, $Res Function(_TravelEvent) _then) = __$TravelEventCopyWithImpl;
 @override @useResult
 $Res call({
- String id, DateTime startTime, DateTime endTime, String title, String location, bool isAnytime, String? placeId, double? lat, double? lng, String? googleMapUrl, String? notes, int orderIndex, String? lastEditedBy, DateTime? lastEditedAt
+ String id, DateTime startTime, DateTime endTime, String title, String location, bool isAnytime, String? placeId, double? lat, double? lng, String? googleMapUrl, String? notes, int orderIndex, String? lastEditedBy, DateTime? lastEditedAt, List<ItineraryTodo> todos
 });
 
 
@@ -559,7 +836,7 @@ class __$TravelEventCopyWithImpl<$Res>
 
 /// Create a copy of TravelEvent
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? startTime = null,Object? endTime = null,Object? title = null,Object? location = null,Object? isAnytime = null,Object? placeId = freezed,Object? lat = freezed,Object? lng = freezed,Object? googleMapUrl = freezed,Object? notes = freezed,Object? orderIndex = null,Object? lastEditedBy = freezed,Object? lastEditedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? startTime = null,Object? endTime = null,Object? title = null,Object? location = null,Object? isAnytime = null,Object? placeId = freezed,Object? lat = freezed,Object? lng = freezed,Object? googleMapUrl = freezed,Object? notes = freezed,Object? orderIndex = null,Object? lastEditedBy = freezed,Object? lastEditedAt = freezed,Object? todos = null,}) {
   return _then(_TravelEvent(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,startTime: null == startTime ? _self.startTime : startTime // ignore: cast_nullable_to_non_nullable
@@ -575,7 +852,8 @@ as String?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullabl
 as String?,orderIndex: null == orderIndex ? _self.orderIndex : orderIndex // ignore: cast_nullable_to_non_nullable
 as int,lastEditedBy: freezed == lastEditedBy ? _self.lastEditedBy : lastEditedBy // ignore: cast_nullable_to_non_nullable
 as String?,lastEditedAt: freezed == lastEditedAt ? _self.lastEditedAt : lastEditedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as DateTime?,todos: null == todos ? _self._todos : todos // ignore: cast_nullable_to_non_nullable
+as List<ItineraryTodo>,
   ));
 }
 

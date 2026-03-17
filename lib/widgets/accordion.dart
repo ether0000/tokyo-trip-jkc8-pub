@@ -34,9 +34,10 @@ class _AccordionState extends State<Accordion>
       duration: const Duration(milliseconds: 280),
       value: _isExpanded ? 1.0 : 0.0,
     );
-    _iconTurn = Tween<double>(begin: 0.0, end: 0.5).animate(
-      CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut),
-    );
+    _iconTurn = Tween<double>(
+      begin: 0.0,
+      end: 0.5,
+    ).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut));
   }
 
   @override

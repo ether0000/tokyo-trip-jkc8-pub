@@ -54,5 +54,6 @@ class ExpenseNotifier extends AsyncNotifier<ExpenseState> {
 }
 
 final expenseProvider =
-    AsyncNotifierProvider.autoDispose<ExpenseNotifier, ExpenseState>(ExpenseNotifier.new);
-
+    AsyncNotifierProvider.autoDispose<ExpenseNotifier, ExpenseState>(
+      ExpenseNotifier.new,
+    );

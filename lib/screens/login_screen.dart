@@ -42,7 +42,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     );
 
     // 從 Firestore 取得持久化的密碼（若無則使用預設值）
-    final storedPwd = await ref.read(firestoreServiceProvider).getUserPassword(user.id) ?? 'Password123!';
+    final storedPwd =
+        await ref.read(firestoreServiceProvider).getUserPassword(user.id) ??
+        'Password123!';
 
     if (email.isNotEmpty && pwd == storedPwd) {
       ref.read(authProvider.notifier).login(user);
@@ -51,9 +53,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       );
     } else {
       setState(() => _isLoading = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('登入失敗，請確認帳號密碼')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('登入失敗，請確認帳號密碼')));
     }
   }
 
@@ -146,7 +148,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
                 // ── Dev 快速登入 ──
                 TextButton.icon(
-                  onPressed: _isLoading ? null : () => _handleLogin(quick: true),
+                  onPressed: _isLoading
+                      ? null
+                      : () => _handleLogin(quick: true),
                   icon: const Icon(Icons.developer_mode_rounded, size: 16),
                   label: const Text('Dev 快速登入 (Jenny)'),
                   style: TextButton.styleFrom(
@@ -154,7 +158,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     textStyle: const TextStyle(fontSize: 12),
                   ),
                 ),
-                
+
                 const SizedBox(height: 16),
                 const Text(
                   '2026 · Tokyo Trip · JKC8',
@@ -178,13 +182,21 @@ class _RetroSeparator extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Expanded(child: Divider(color: AppColors.divider, thickness: 1.5)),
+        const Expanded(
+          child: Divider(color: AppColors.divider, thickness: 1.5),
+        ),
         Container(
           margin: const EdgeInsets.symmetric(horizontal: 12),
           padding: const EdgeInsets.all(6),
-          child: const Icon(Icons.flight_takeoff_rounded, size: 24, color: AppColors.secondary),
+          child: const Icon(
+            Icons.flight_takeoff_rounded,
+            size: 24,
+            color: AppColors.secondary,
+          ),
         ),
-        const Expanded(child: Divider(color: AppColors.divider, thickness: 1.5)),
+        const Expanded(
+          child: Divider(color: AppColors.divider, thickness: 1.5),
+        ),
       ],
     );
   }

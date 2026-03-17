@@ -16,7 +16,10 @@ T _$identity<T>(T value) => value;
 mixin _$ShoppingItem {
 
  String get id; String get tripId; String get name;// 商品名稱
- String get category;// 分類 (藥妝、零食、伴手禮、動漫周邊、服飾、其他)
+ String get category;// 分類
+// 使用者標記
+ String get creatorId;// 建立者 ID
+ String get creatorName;// 建立者名稱
 // 自用或代購
  bool get isProxy;// true: 代購, false: 自用
  String? get proxyName;// 代購對象
@@ -45,16 +48,16 @@ $ShoppingItemCopyWith<ShoppingItem> get copyWith => _$ShoppingItemCopyWithImpl<S
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShoppingItem&&(identical(other.id, id) || other.id == id)&&(identical(other.tripId, tripId) || other.tripId == tripId)&&(identical(other.name, name) || other.name == name)&&(identical(other.category, category) || other.category == category)&&(identical(other.isProxy, isProxy) || other.isProxy == isProxy)&&(identical(other.proxyName, proxyName) || other.proxyName == proxyName)&&(identical(other.expectedPrice, expectedPrice) || other.expectedPrice == expectedPrice)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.isPurchased, isPurchased) || other.isPurchased == isPurchased)&&(identical(other.location, location) || other.location == location)&&(identical(other.placeId, placeId) || other.placeId == placeId)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lng, lng) || other.lng == lng)&&(identical(other.googleMapUrl, googleMapUrl) || other.googleMapUrl == googleMapUrl)&&(identical(other.shopBookmarkId, shopBookmarkId) || other.shopBookmarkId == shopBookmarkId)&&(identical(other.referenceUrl, referenceUrl) || other.referenceUrl == referenceUrl)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShoppingItem&&(identical(other.id, id) || other.id == id)&&(identical(other.tripId, tripId) || other.tripId == tripId)&&(identical(other.name, name) || other.name == name)&&(identical(other.category, category) || other.category == category)&&(identical(other.creatorId, creatorId) || other.creatorId == creatorId)&&(identical(other.creatorName, creatorName) || other.creatorName == creatorName)&&(identical(other.isProxy, isProxy) || other.isProxy == isProxy)&&(identical(other.proxyName, proxyName) || other.proxyName == proxyName)&&(identical(other.expectedPrice, expectedPrice) || other.expectedPrice == expectedPrice)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.isPurchased, isPurchased) || other.isPurchased == isPurchased)&&(identical(other.location, location) || other.location == location)&&(identical(other.placeId, placeId) || other.placeId == placeId)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lng, lng) || other.lng == lng)&&(identical(other.googleMapUrl, googleMapUrl) || other.googleMapUrl == googleMapUrl)&&(identical(other.shopBookmarkId, shopBookmarkId) || other.shopBookmarkId == shopBookmarkId)&&(identical(other.referenceUrl, referenceUrl) || other.referenceUrl == referenceUrl)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,tripId,name,category,isProxy,proxyName,expectedPrice,currency,isPurchased,location,placeId,lat,lng,googleMapUrl,shopBookmarkId,referenceUrl,createdAt);
+int get hashCode => Object.hashAll([runtimeType,id,tripId,name,category,creatorId,creatorName,isProxy,proxyName,expectedPrice,currency,isPurchased,location,placeId,lat,lng,googleMapUrl,shopBookmarkId,referenceUrl,createdAt]);
 
 @override
 String toString() {
-  return 'ShoppingItem(id: $id, tripId: $tripId, name: $name, category: $category, isProxy: $isProxy, proxyName: $proxyName, expectedPrice: $expectedPrice, currency: $currency, isPurchased: $isPurchased, location: $location, placeId: $placeId, lat: $lat, lng: $lng, googleMapUrl: $googleMapUrl, shopBookmarkId: $shopBookmarkId, referenceUrl: $referenceUrl, createdAt: $createdAt)';
+  return 'ShoppingItem(id: $id, tripId: $tripId, name: $name, category: $category, creatorId: $creatorId, creatorName: $creatorName, isProxy: $isProxy, proxyName: $proxyName, expectedPrice: $expectedPrice, currency: $currency, isPurchased: $isPurchased, location: $location, placeId: $placeId, lat: $lat, lng: $lng, googleMapUrl: $googleMapUrl, shopBookmarkId: $shopBookmarkId, referenceUrl: $referenceUrl, createdAt: $createdAt)';
 }
 
 
@@ -65,7 +68,7 @@ abstract mixin class $ShoppingItemCopyWith<$Res>  {
   factory $ShoppingItemCopyWith(ShoppingItem value, $Res Function(ShoppingItem) _then) = _$ShoppingItemCopyWithImpl;
 @useResult
 $Res call({
- String id, String tripId, String name, String category, bool isProxy, String? proxyName, double? expectedPrice, String currency, bool isPurchased, String? location, String? placeId, double? lat, double? lng, String? googleMapUrl, String? shopBookmarkId, String? referenceUrl, DateTime createdAt
+ String id, String tripId, String name, String category, String creatorId, String creatorName, bool isProxy, String? proxyName, double? expectedPrice, String currency, bool isPurchased, String? location, String? placeId, double? lat, double? lng, String? googleMapUrl, String? shopBookmarkId, String? referenceUrl, DateTime createdAt
 });
 
 
@@ -82,12 +85,14 @@ class _$ShoppingItemCopyWithImpl<$Res>
 
 /// Create a copy of ShoppingItem
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? tripId = null,Object? name = null,Object? category = null,Object? isProxy = null,Object? proxyName = freezed,Object? expectedPrice = freezed,Object? currency = null,Object? isPurchased = null,Object? location = freezed,Object? placeId = freezed,Object? lat = freezed,Object? lng = freezed,Object? googleMapUrl = freezed,Object? shopBookmarkId = freezed,Object? referenceUrl = freezed,Object? createdAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? tripId = null,Object? name = null,Object? category = null,Object? creatorId = null,Object? creatorName = null,Object? isProxy = null,Object? proxyName = freezed,Object? expectedPrice = freezed,Object? currency = null,Object? isPurchased = null,Object? location = freezed,Object? placeId = freezed,Object? lat = freezed,Object? lng = freezed,Object? googleMapUrl = freezed,Object? shopBookmarkId = freezed,Object? referenceUrl = freezed,Object? createdAt = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,tripId: null == tripId ? _self.tripId : tripId // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String,creatorId: null == creatorId ? _self.creatorId : creatorId // ignore: cast_nullable_to_non_nullable
+as String,creatorName: null == creatorName ? _self.creatorName : creatorName // ignore: cast_nullable_to_non_nullable
 as String,isProxy: null == isProxy ? _self.isProxy : isProxy // ignore: cast_nullable_to_non_nullable
 as bool,proxyName: freezed == proxyName ? _self.proxyName : proxyName // ignore: cast_nullable_to_non_nullable
 as String?,expectedPrice: freezed == expectedPrice ? _self.expectedPrice : expectedPrice // ignore: cast_nullable_to_non_nullable
@@ -183,10 +188,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String tripId,  String name,  String category,  bool isProxy,  String? proxyName,  double? expectedPrice,  String currency,  bool isPurchased,  String? location,  String? placeId,  double? lat,  double? lng,  String? googleMapUrl,  String? shopBookmarkId,  String? referenceUrl,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String tripId,  String name,  String category,  String creatorId,  String creatorName,  bool isProxy,  String? proxyName,  double? expectedPrice,  String currency,  bool isPurchased,  String? location,  String? placeId,  double? lat,  double? lng,  String? googleMapUrl,  String? shopBookmarkId,  String? referenceUrl,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ShoppingItem() when $default != null:
-return $default(_that.id,_that.tripId,_that.name,_that.category,_that.isProxy,_that.proxyName,_that.expectedPrice,_that.currency,_that.isPurchased,_that.location,_that.placeId,_that.lat,_that.lng,_that.googleMapUrl,_that.shopBookmarkId,_that.referenceUrl,_that.createdAt);case _:
+return $default(_that.id,_that.tripId,_that.name,_that.category,_that.creatorId,_that.creatorName,_that.isProxy,_that.proxyName,_that.expectedPrice,_that.currency,_that.isPurchased,_that.location,_that.placeId,_that.lat,_that.lng,_that.googleMapUrl,_that.shopBookmarkId,_that.referenceUrl,_that.createdAt);case _:
   return orElse();
 
 }
@@ -204,10 +209,10 @@ return $default(_that.id,_that.tripId,_that.name,_that.category,_that.isProxy,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String tripId,  String name,  String category,  bool isProxy,  String? proxyName,  double? expectedPrice,  String currency,  bool isPurchased,  String? location,  String? placeId,  double? lat,  double? lng,  String? googleMapUrl,  String? shopBookmarkId,  String? referenceUrl,  DateTime createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String tripId,  String name,  String category,  String creatorId,  String creatorName,  bool isProxy,  String? proxyName,  double? expectedPrice,  String currency,  bool isPurchased,  String? location,  String? placeId,  double? lat,  double? lng,  String? googleMapUrl,  String? shopBookmarkId,  String? referenceUrl,  DateTime createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _ShoppingItem():
-return $default(_that.id,_that.tripId,_that.name,_that.category,_that.isProxy,_that.proxyName,_that.expectedPrice,_that.currency,_that.isPurchased,_that.location,_that.placeId,_that.lat,_that.lng,_that.googleMapUrl,_that.shopBookmarkId,_that.referenceUrl,_that.createdAt);}
+return $default(_that.id,_that.tripId,_that.name,_that.category,_that.creatorId,_that.creatorName,_that.isProxy,_that.proxyName,_that.expectedPrice,_that.currency,_that.isPurchased,_that.location,_that.placeId,_that.lat,_that.lng,_that.googleMapUrl,_that.shopBookmarkId,_that.referenceUrl,_that.createdAt);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -221,10 +226,10 @@ return $default(_that.id,_that.tripId,_that.name,_that.category,_that.isProxy,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String tripId,  String name,  String category,  bool isProxy,  String? proxyName,  double? expectedPrice,  String currency,  bool isPurchased,  String? location,  String? placeId,  double? lat,  double? lng,  String? googleMapUrl,  String? shopBookmarkId,  String? referenceUrl,  DateTime createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String tripId,  String name,  String category,  String creatorId,  String creatorName,  bool isProxy,  String? proxyName,  double? expectedPrice,  String currency,  bool isPurchased,  String? location,  String? placeId,  double? lat,  double? lng,  String? googleMapUrl,  String? shopBookmarkId,  String? referenceUrl,  DateTime createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _ShoppingItem() when $default != null:
-return $default(_that.id,_that.tripId,_that.name,_that.category,_that.isProxy,_that.proxyName,_that.expectedPrice,_that.currency,_that.isPurchased,_that.location,_that.placeId,_that.lat,_that.lng,_that.googleMapUrl,_that.shopBookmarkId,_that.referenceUrl,_that.createdAt);case _:
+return $default(_that.id,_that.tripId,_that.name,_that.category,_that.creatorId,_that.creatorName,_that.isProxy,_that.proxyName,_that.expectedPrice,_that.currency,_that.isPurchased,_that.location,_that.placeId,_that.lat,_that.lng,_that.googleMapUrl,_that.shopBookmarkId,_that.referenceUrl,_that.createdAt);case _:
   return null;
 
 }
@@ -236,7 +241,7 @@ return $default(_that.id,_that.tripId,_that.name,_that.category,_that.isProxy,_t
 @JsonSerializable()
 
 class _ShoppingItem implements ShoppingItem {
-  const _ShoppingItem({required this.id, required this.tripId, required this.name, required this.category, this.isProxy = false, this.proxyName, this.expectedPrice, this.currency = 'JPY', this.isPurchased = false, this.location, this.placeId, this.lat, this.lng, this.googleMapUrl, this.shopBookmarkId, this.referenceUrl, required this.createdAt});
+  const _ShoppingItem({required this.id, required this.tripId, required this.name, required this.category, this.creatorId = 'Jenny', this.creatorName = 'Jenny', this.isProxy = false, this.proxyName, this.expectedPrice, this.currency = 'JPY', this.isPurchased = false, this.location, this.placeId, this.lat, this.lng, this.googleMapUrl, this.shopBookmarkId, this.referenceUrl, required this.createdAt});
   factory _ShoppingItem.fromJson(Map<String, dynamic> json) => _$ShoppingItemFromJson(json);
 
 @override final  String id;
@@ -244,7 +249,12 @@ class _ShoppingItem implements ShoppingItem {
 @override final  String name;
 // 商品名稱
 @override final  String category;
-// 分類 (藥妝、零食、伴手禮、動漫周邊、服飾、其他)
+// 分類
+// 使用者標記
+@override@JsonKey() final  String creatorId;
+// 建立者 ID
+@override@JsonKey() final  String creatorName;
+// 建立者名稱
 // 自用或代購
 @override@JsonKey() final  bool isProxy;
 // true: 代購, false: 自用
@@ -287,16 +297,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShoppingItem&&(identical(other.id, id) || other.id == id)&&(identical(other.tripId, tripId) || other.tripId == tripId)&&(identical(other.name, name) || other.name == name)&&(identical(other.category, category) || other.category == category)&&(identical(other.isProxy, isProxy) || other.isProxy == isProxy)&&(identical(other.proxyName, proxyName) || other.proxyName == proxyName)&&(identical(other.expectedPrice, expectedPrice) || other.expectedPrice == expectedPrice)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.isPurchased, isPurchased) || other.isPurchased == isPurchased)&&(identical(other.location, location) || other.location == location)&&(identical(other.placeId, placeId) || other.placeId == placeId)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lng, lng) || other.lng == lng)&&(identical(other.googleMapUrl, googleMapUrl) || other.googleMapUrl == googleMapUrl)&&(identical(other.shopBookmarkId, shopBookmarkId) || other.shopBookmarkId == shopBookmarkId)&&(identical(other.referenceUrl, referenceUrl) || other.referenceUrl == referenceUrl)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShoppingItem&&(identical(other.id, id) || other.id == id)&&(identical(other.tripId, tripId) || other.tripId == tripId)&&(identical(other.name, name) || other.name == name)&&(identical(other.category, category) || other.category == category)&&(identical(other.creatorId, creatorId) || other.creatorId == creatorId)&&(identical(other.creatorName, creatorName) || other.creatorName == creatorName)&&(identical(other.isProxy, isProxy) || other.isProxy == isProxy)&&(identical(other.proxyName, proxyName) || other.proxyName == proxyName)&&(identical(other.expectedPrice, expectedPrice) || other.expectedPrice == expectedPrice)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.isPurchased, isPurchased) || other.isPurchased == isPurchased)&&(identical(other.location, location) || other.location == location)&&(identical(other.placeId, placeId) || other.placeId == placeId)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lng, lng) || other.lng == lng)&&(identical(other.googleMapUrl, googleMapUrl) || other.googleMapUrl == googleMapUrl)&&(identical(other.shopBookmarkId, shopBookmarkId) || other.shopBookmarkId == shopBookmarkId)&&(identical(other.referenceUrl, referenceUrl) || other.referenceUrl == referenceUrl)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,tripId,name,category,isProxy,proxyName,expectedPrice,currency,isPurchased,location,placeId,lat,lng,googleMapUrl,shopBookmarkId,referenceUrl,createdAt);
+int get hashCode => Object.hashAll([runtimeType,id,tripId,name,category,creatorId,creatorName,isProxy,proxyName,expectedPrice,currency,isPurchased,location,placeId,lat,lng,googleMapUrl,shopBookmarkId,referenceUrl,createdAt]);
 
 @override
 String toString() {
-  return 'ShoppingItem(id: $id, tripId: $tripId, name: $name, category: $category, isProxy: $isProxy, proxyName: $proxyName, expectedPrice: $expectedPrice, currency: $currency, isPurchased: $isPurchased, location: $location, placeId: $placeId, lat: $lat, lng: $lng, googleMapUrl: $googleMapUrl, shopBookmarkId: $shopBookmarkId, referenceUrl: $referenceUrl, createdAt: $createdAt)';
+  return 'ShoppingItem(id: $id, tripId: $tripId, name: $name, category: $category, creatorId: $creatorId, creatorName: $creatorName, isProxy: $isProxy, proxyName: $proxyName, expectedPrice: $expectedPrice, currency: $currency, isPurchased: $isPurchased, location: $location, placeId: $placeId, lat: $lat, lng: $lng, googleMapUrl: $googleMapUrl, shopBookmarkId: $shopBookmarkId, referenceUrl: $referenceUrl, createdAt: $createdAt)';
 }
 
 
@@ -307,7 +317,7 @@ abstract mixin class _$ShoppingItemCopyWith<$Res> implements $ShoppingItemCopyWi
   factory _$ShoppingItemCopyWith(_ShoppingItem value, $Res Function(_ShoppingItem) _then) = __$ShoppingItemCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String tripId, String name, String category, bool isProxy, String? proxyName, double? expectedPrice, String currency, bool isPurchased, String? location, String? placeId, double? lat, double? lng, String? googleMapUrl, String? shopBookmarkId, String? referenceUrl, DateTime createdAt
+ String id, String tripId, String name, String category, String creatorId, String creatorName, bool isProxy, String? proxyName, double? expectedPrice, String currency, bool isPurchased, String? location, String? placeId, double? lat, double? lng, String? googleMapUrl, String? shopBookmarkId, String? referenceUrl, DateTime createdAt
 });
 
 
@@ -324,12 +334,14 @@ class __$ShoppingItemCopyWithImpl<$Res>
 
 /// Create a copy of ShoppingItem
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? tripId = null,Object? name = null,Object? category = null,Object? isProxy = null,Object? proxyName = freezed,Object? expectedPrice = freezed,Object? currency = null,Object? isPurchased = null,Object? location = freezed,Object? placeId = freezed,Object? lat = freezed,Object? lng = freezed,Object? googleMapUrl = freezed,Object? shopBookmarkId = freezed,Object? referenceUrl = freezed,Object? createdAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? tripId = null,Object? name = null,Object? category = null,Object? creatorId = null,Object? creatorName = null,Object? isProxy = null,Object? proxyName = freezed,Object? expectedPrice = freezed,Object? currency = null,Object? isPurchased = null,Object? location = freezed,Object? placeId = freezed,Object? lat = freezed,Object? lng = freezed,Object? googleMapUrl = freezed,Object? shopBookmarkId = freezed,Object? referenceUrl = freezed,Object? createdAt = null,}) {
   return _then(_ShoppingItem(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,tripId: null == tripId ? _self.tripId : tripId // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String,creatorId: null == creatorId ? _self.creatorId : creatorId // ignore: cast_nullable_to_non_nullable
+as String,creatorName: null == creatorName ? _self.creatorName : creatorName // ignore: cast_nullable_to_non_nullable
 as String,isProxy: null == isProxy ? _self.isProxy : isProxy // ignore: cast_nullable_to_non_nullable
 as bool,proxyName: freezed == proxyName ? _self.proxyName : proxyName // ignore: cast_nullable_to_non_nullable
 as String?,expectedPrice: freezed == expectedPrice ? _self.expectedPrice : expectedPrice // ignore: cast_nullable_to_non_nullable

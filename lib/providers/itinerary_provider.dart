@@ -21,20 +21,25 @@ class ItineraryNotifier extends AsyncNotifier<List<TravelEvent>> {
     final completer = Completer<List<TravelEvent>>();
 
     _subscription?.cancel();
-    _subscription = firestore.getItineraries(tripId).listen((dailyList) {
-      if (!ref.mounted) return;
-      final events = dailyList.expand((daily) => daily.events).toList();
-      
-      Future.microtask(() {
-        if (!ref.mounted) return;
-        state = AsyncValue.data(events);
-      });
-      
-      if (!completer.isCompleted) completer.complete(events);
-    }, onError: (e) {
-      if (!ref.mounted) return;
-      if (!completer.isCompleted) completer.completeError(e);
-    });
+    _subscription = firestore
+        .getItineraries(tripId)
+        .listen(
+          (dailyList) {
+            if (!ref.mounted) return;
+            final events = dailyList.expand((daily) => daily.events).toList();
+
+            Future.microtask(() {
+              if (!ref.mounted) return;
+              state = AsyncValue.data(events);
+            });
+
+            if (!completer.isCompleted) completer.complete(events);
+          },
+          onError: (e) {
+            if (!ref.mounted) return;
+            if (!completer.isCompleted) completer.completeError(e);
+          },
+        );
 
     return completer.future;
   }
@@ -46,4 +51,5 @@ class ItineraryNotifier extends AsyncNotifier<List<TravelEvent>> {
 
 final itineraryProvider =
     AsyncNotifierProvider.autoDispose<ItineraryNotifier, List<TravelEvent>>(
-        ItineraryNotifier.new);
+      ItineraryNotifier.new,
+    );

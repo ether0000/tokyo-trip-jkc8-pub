@@ -23,12 +23,15 @@ class AuthNotifier extends Notifier<User?> {
 
   void _listenToUser(String userId) {
     _subscription?.cancel();
-    _subscription = ref.read(firestoreServiceProvider).getUserStream(userId).listen((user) {
-      if (!ref.mounted) return;
-      if (user != null) {
-        state = user;
-      }
-    });
+    _subscription = ref
+        .read(firestoreServiceProvider)
+        .getUserStream(userId)
+        .listen((user) {
+          if (!ref.mounted) return;
+          if (user != null) {
+            state = user;
+          }
+        });
   }
 
   void logout() {
@@ -42,7 +45,11 @@ class AuthNotifier extends Notifier<User?> {
 
     if (avatarBytes != null) {
       final firestoreService = ref.read(firestoreServiceProvider);
-      final url = await firestoreService.uploadAvatar(user.id, avatarBytes, 'jpg');
+      final url = await firestoreService.uploadAvatar(
+        user.id,
+        avatarBytes,
+        'jpg',
+      );
       toSave = user.copyWith(avatarUrl: url);
     }
 
@@ -55,23 +62,25 @@ class AuthNotifier extends Notifier<User?> {
     if (user == null) return '用戶未登入';
 
     final firestore = ref.read(firestoreServiceProvider);
-    
+
     // Mock implementation with persistence
     await Future.delayed(const Duration(seconds: 1));
-    
-    final currentStoredPwd = await firestore.getUserPassword(user.id) ?? 'Password123!';
-    
+
+    final currentStoredPwd =
+        await firestore.getUserPassword(user.id) ?? 'Password123!';
+
     if (oldPassword != currentStoredPwd) {
       return '目前密碼不正確';
     }
     if (newPassword.length < 6) {
       return '新密碼長度至少需 6 個字元';
     }
-    
+
     await firestore.saveUserPassword(user.id, newPassword);
     return null; // Success
   }
 }
 
-final authProvider =
-    NotifierProvider<AuthNotifier, User?>(() => AuthNotifier());
+final authProvider = NotifierProvider<AuthNotifier, User?>(
+  () => AuthNotifier(),
+);

@@ -37,5 +37,5 @@ class BookmarkNotifier extends AsyncNotifier<List<Bookmark>> {
 
 final bookmarkProvider =
     AsyncNotifierProvider.autoDispose<BookmarkNotifier, List<Bookmark>>(
-        BookmarkNotifier.new);
-
+      BookmarkNotifier.new,
+    );

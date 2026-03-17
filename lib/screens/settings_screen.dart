@@ -35,7 +35,9 @@ class SettingsScreen extends ConsumerWidget {
               ],
               onChanged: (val) {
                 if (val != null) {
-                  ref.read(settingsProvider.notifier).setNotificationWindow(val);
+                  ref
+                      .read(settingsProvider.notifier)
+                      .setNotificationWindow(val);
                 }
               },
             ),
@@ -45,14 +47,14 @@ class SettingsScreen extends ConsumerWidget {
             title: const Text('Hide passport info'),
             value: settings.hidePassportInfo,
             onChanged: (val) {
-               ref.read(settingsProvider.notifier).setHidePassportInfo(val);
+              ref.read(settingsProvider.notifier).setHidePassportInfo(val);
             },
           ),
           SwitchListTile(
             title: const Text('Hide expenses from members'),
             value: settings.hideExpenseAmount,
             onChanged: (val) {
-               ref.read(settingsProvider.notifier).setHideExpenseAmount(val);
+              ref.read(settingsProvider.notifier).setHideExpenseAmount(val);
             },
           ),
         ],
@@ -60,7 +62,10 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _showChangePasswordDialog(BuildContext context, WidgetRef ref) async {
+  Future<void> _showChangePasswordDialog(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
     final oldPwdCtrl = TextEditingController();
     final newPwdCtrl = TextEditingController();
     final confirmPwdCtrl = TextEditingController();
@@ -113,13 +118,13 @@ class SettingsScreen extends ConsumerWidget {
                       final error = await ref
                           .read(authProvider.notifier)
                           .updatePassword(oldPwdCtrl.text, newPwdCtrl.text);
-                      
+
                       if (context.mounted) {
                         setState(() => isLoading = false);
                         if (error != null) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(error)),
-                          );
+                          ScaffoldMessenger.of(
+                            context,
+                          ).showSnackBar(SnackBar(content: Text(error)));
                         } else {
                           Navigator.pop(context);
                           ScaffoldMessenger.of(context).showSnackBar(
@@ -129,7 +134,11 @@ class SettingsScreen extends ConsumerWidget {
                       }
                     },
               child: isLoading
-                  ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
                   : const Text('確認修改'),
             ),
           ],
@@ -143,7 +152,10 @@ class SettingsScreen extends ConsumerWidget {
       padding: const EdgeInsets.only(left: 16, right: 16, top: 24, bottom: 8),
       child: Text(
         title,
-        style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary),
+        style: const TextStyle(
+          fontWeight: FontWeight.bold,
+          color: AppColors.primary,
+        ),
       ),
     );
   }

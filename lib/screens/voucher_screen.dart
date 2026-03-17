@@ -28,14 +28,15 @@ class VoucherScreen extends ConsumerWidget {
     final users = usersAsync.value ?? [];
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('憑證'),
-      ),
+      appBar: AppBar(title: const Text('憑證')),
       body: vouchers.when(
         data: (list) => list.isEmpty
             ? const Center(
-                child: Text('尚未上傳任何憑證',
-                    style: TextStyle(color: AppColors.textMuted)))
+                child: Text(
+                  '尚未上傳任何憑證',
+                  style: TextStyle(color: AppColors.textMuted),
+                ),
+              )
             : ListView.builder(
                 padding: const EdgeInsets.only(bottom: 88, top: 16),
                 itemCount: list.length,
@@ -49,7 +50,9 @@ class VoucherScreen extends ConsumerWidget {
                         );
                   return Padding(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 8),
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(12),
                       child: Slidable(
@@ -67,8 +70,9 @@ class VoucherScreen extends ConsumerWidget {
                             ),
                             SlidableAction(
                               onPressed: (_) => _confirmDelete(context, ref, v),
-                              backgroundColor:
-                                  AppColors.accent.withOpacity(0.1),
+                              backgroundColor: AppColors.accent.withOpacity(
+                                0.1,
+                              ),
                               foregroundColor: AppColors.accent,
                               icon: Icons.delete_outline,
                               label: '刪除',
@@ -84,12 +88,14 @@ class VoucherScreen extends ConsumerWidget {
                                 color: AppColors.textPrimary.withOpacity(0.05),
                                 blurRadius: 10,
                                 offset: const Offset(0, 4),
-                              )
+                              ),
                             ],
                           ),
                           child: ListTile(
                             contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 12),
+                              horizontal: 16,
+                              vertical: 12,
+                            ),
                             leading: Container(
                               width: 48,
                               height: 48,
@@ -97,21 +103,32 @@ class VoucherScreen extends ConsumerWidget {
                                 color: AppColors.primary.withOpacity(0.1),
                                 borderRadius: BorderRadius.circular(8),
                               ),
-                              child: Icon(_getIconForFileType(v.fileType),
-                                  color: AppColors.primary),
+                              child: Icon(
+                                _getIconForFileType(v.fileType),
+                                color: AppColors.primary,
+                              ),
                             ),
-                            title: Text(v.title,
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.w600)),
+                            title: Text(
+                              v.title,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                             subtitle: Text(
-                                "${v.fileType.toUpperCase()} • ${uploader.name} • ${DateFormat('MM/dd HH:mm').format(v.uploadedAt)}",
-                                style: const TextStyle(
-                                    fontSize: 12,
-                                    color: AppColors.textSecondary)),
-                            trailing: const Icon(Icons.arrow_forward_ios,
-                                size: 16, color: AppColors.textSecondary),
+                              "${v.fileType.toUpperCase()} • ${uploader.name} • ${DateFormat('MM/dd HH:mm').format(v.uploadedAt)}",
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                            trailing: const Icon(
+                              Icons.arrow_forward_ios,
+                              size: 16,
+                              color: AppColors.textSecondary,
+                            ),
                             onTap: () async {
-                              if (v.cloudUrl != null && v.cloudUrl!.isNotEmpty) {
+                              if (v.cloudUrl != null &&
+                                  v.cloudUrl!.isNotEmpty) {
                                 // 直接在 App 內預覽 (因 Web CORS 限制，預先的 http.head 檢查會失效並被當作錯誤)
                                 _showVoucherPreview(ctx, v);
                               } else {
@@ -148,15 +165,15 @@ class VoucherScreen extends ConsumerWidget {
           try {
             await ref.read(voucherProvider.notifier).add(v, bytes, fileName);
             if (context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('憑證上傳成功！')),
-              );
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(const SnackBar(content: Text('憑證上傳成功！')));
             }
           } catch (e) {
             if (context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('上傳失敗: $e')),
-              );
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text('上傳失敗: $e')));
             }
           }
         },
@@ -178,15 +195,15 @@ class VoucherScreen extends ConsumerWidget {
             // For now updateItem only saves metadata
             await ref.read(voucherProvider.notifier).updateItem(updated);
             if (context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('更新成功！')),
-              );
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(const SnackBar(content: Text('更新成功！')));
             }
           } catch (e) {
             if (context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('更新失敗: $e')),
-              );
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text('更新失敗: $e')));
             }
           }
         },
@@ -203,8 +220,12 @@ class VoucherScreen extends ConsumerWidget {
         content: Text('確定要刪除「${v.title}」嗎？'),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text('取消', style: TextStyle(color: AppColors.textSecondary))),
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text(
+              '取消',
+              style: TextStyle(color: AppColors.textSecondary),
+            ),
+          ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.accent),
             onPressed: () {
@@ -243,23 +264,23 @@ class VoucherScreen extends ConsumerWidget {
     if (!context.mounted) return;
 
     if (v.fileType.toLowerCase() == 'pdf') {
-       // For PDF, we fallback to launching the URL in an in-app browser view 
-       try {
-         final url = Uri.parse(v.cloudUrl!);
-         await launchUrl(url, mode: LaunchMode.inAppBrowserView);
-       } catch (e) {
-         if (context.mounted) {
-           ScaffoldMessenger.of(context).showSnackBar(
-             const SnackBar(content: Text('無法預覽 PDF')),
-           );
-         }
-       }
-       // Reset brightness after launch 
-       try {
-         if (originalBrightness != null) {
-           await ScreenBrightness().setScreenBrightness(originalBrightness);
-         }
-       } catch (_) {}
+      // For PDF, we fallback to launching the URL in an in-app browser view
+      try {
+        final url = Uri.parse(v.cloudUrl!);
+        await launchUrl(url, mode: LaunchMode.inAppBrowserView);
+      } catch (e) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('無法預覽 PDF')));
+        }
+      }
+      // Reset brightness after launch
+      try {
+        if (originalBrightness != null) {
+          await ScreenBrightness().setScreenBrightness(originalBrightness);
+        }
+      } catch (_) {}
     } else {
       // Image Preview
       showGeneralDialog(
@@ -278,7 +299,7 @@ class VoucherScreen extends ConsumerWidget {
                 IconButton(
                   icon: const Icon(Icons.close),
                   onPressed: () => Navigator.pop(ctx),
-                )
+                ),
               ],
             ),
             body: Center(
@@ -294,14 +315,17 @@ class VoucherScreen extends ConsumerWidget {
                       child: CircularProgressIndicator(
                         value: loadingProgress.expectedTotalBytes != null
                             ? loadingProgress.cumulativeBytesLoaded /
-                                loadingProgress.expectedTotalBytes!
+                                  loadingProgress.expectedTotalBytes!
                             : null,
                         color: Colors.white,
                       ),
                     );
                   },
-                  errorBuilder: (context, error, stackTrace) =>
-                      const Icon(Icons.broken_image, color: Colors.white, size: 64),
+                  errorBuilder: (context, error, stackTrace) => const Icon(
+                    Icons.broken_image,
+                    color: Colors.white,
+                    size: 64,
+                  ),
                 ),
               ),
             ),
@@ -324,8 +348,11 @@ class _VoucherFormSheet extends StatefulWidget {
   final Voucher? existing;
   final void Function(Voucher, Uint8List?, String?) onSave;
   final String currentUserId;
-  const _VoucherFormSheet(
-      {this.existing, required this.onSave, required this.currentUserId});
+  const _VoucherFormSheet({
+    this.existing,
+    required this.onSave,
+    required this.currentUserId,
+  });
 
   @override
   State<_VoucherFormSheet> createState() => _VoucherFormSheetState();
@@ -354,8 +381,9 @@ class _VoucherFormSheetState extends State<_VoucherFormSheet> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding:
-          EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: const BoxDecoration(
@@ -368,11 +396,14 @@ class _VoucherFormSheetState extends State<_VoucherFormSheet> {
           children: [
             Row(
               children: [
-                Text(widget.existing == null ? '上傳憑證' : '編輯憑證',
-                    style: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.textPrimary)),
+                Text(
+                  widget.existing == null ? '上傳憑證' : '編輯憑證',
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
                 const Spacer(),
                 TextButton(onPressed: _save, child: const Text('儲存')),
               ],
@@ -385,27 +416,43 @@ class _VoucherFormSheetState extends State<_VoucherFormSheet> {
                   setState(() => _titleError = false);
                 }
               },
-              style: _titleError ? const TextStyle(color: AppColors.accent) : null,
+              style: _titleError
+                  ? const TextStyle(color: AppColors.accent)
+                  : null,
               decoration: InputDecoration(
-                  labelText: '憑證名稱 *',
-                  labelStyle: _titleError ? const TextStyle(color: AppColors.accent) : null,
-                  hintText: _titleError ? '請輸入憑證名稱！' : '例：東京鐵塔門票',
-                  hintStyle: _titleError ? const TextStyle(color: AppColors.accent) : null,
-                  enabledBorder: _titleError
-                      ? const UnderlineInputBorder(borderSide: BorderSide(color: AppColors.accent))
-                      : null,
-                  focusedBorder: _titleError
-                      ? const UnderlineInputBorder(borderSide: BorderSide(color: AppColors.accent, width: 2))
-                      : null,
-                  errorText: _titleError ? '憑證名稱不能為空' : null,
+                labelText: '憑證名稱 *',
+                labelStyle: _titleError
+                    ? const TextStyle(color: AppColors.accent)
+                    : null,
+                hintText: _titleError ? '請輸入憑證名稱！' : '例：東京鐵塔門票',
+                hintStyle: _titleError
+                    ? const TextStyle(color: AppColors.accent)
+                    : null,
+                enabledBorder: _titleError
+                    ? const UnderlineInputBorder(
+                        borderSide: BorderSide(color: AppColors.accent),
+                      )
+                    : null,
+                focusedBorder: _titleError
+                    ? const UnderlineInputBorder(
+                        borderSide: BorderSide(
+                          color: AppColors.accent,
+                          width: 2,
+                        ),
+                      )
+                    : null,
+                errorText: _titleError ? '憑證名稱不能為空' : null,
               ),
             ),
             const SizedBox(height: 24),
-            const Text('檔案格式',
-                style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textSecondary)),
+            const Text(
+              '檔案格式',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textSecondary,
+              ),
+            ),
             const SizedBox(height: 8),
             Row(
               children: [
@@ -425,19 +472,23 @@ class _VoucherFormSheetState extends State<_VoucherFormSheet> {
                         width: 16,
                         height: 16,
                         child: CircularProgressIndicator(
-                            strokeWidth: 2, color: AppColors.primary))
-                    : const Icon(Icons.attach_file_rounded,
-                        color: AppColors.primary),
+                          strokeWidth: 2,
+                          color: AppColors.primary,
+                        ),
+                      )
+                    : const Icon(
+                        Icons.attach_file_rounded,
+                        color: AppColors.primary,
+                      ),
                 label: Text(
-                  _isUploading
-                      ? '轉換中…'
-                      : (_pickedFileName ?? '選擇檔案'),
+                  _isUploading ? '轉換中…' : (_pickedFileName ?? '選擇檔案'),
                   style: const TextStyle(color: AppColors.primary),
                 ),
                 style: OutlinedButton.styleFrom(
                   side: const BorderSide(color: AppColors.primary),
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(50)),
+                    borderRadius: BorderRadius.circular(50),
+                  ),
                 ),
               ),
             ),
@@ -446,9 +497,10 @@ class _VoucherFormSheetState extends State<_VoucherFormSheet> {
               const Text(
                 '⚠️ 格式轉換失敗，請重新選擇或改用 JPEG/PNG 格式',
                 style: TextStyle(
-                    fontSize: 11,
-                    color: AppColors.accent,
-                    fontWeight: FontWeight.w600),
+                  fontSize: 11,
+                  color: AppColors.accent,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ],
             if (kIsWeb && _pickedFile != null && !_compressionFailed) ...[
@@ -469,8 +521,11 @@ class _VoucherFormSheetState extends State<_VoucherFormSheet> {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.info_outline_rounded,
-                      size: 14, color: AppColors.primary),
+                  const Icon(
+                    Icons.info_outline_rounded,
+                    size: 14,
+                    color: AppColors.primary,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -478,7 +533,9 @@ class _VoucherFormSheetState extends State<_VoucherFormSheet> {
                           ? '已上傳：${widget.existing!.title}（${widget.existing!.fileType}）'
                           : 'HEIC/WEBP 將自動轉換為 JPEG（行動裝置）',
                       style: const TextStyle(
-                          fontSize: 11, color: AppColors.textSecondary),
+                        fontSize: 11,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                   ),
                 ],
@@ -496,7 +553,9 @@ class _VoucherFormSheetState extends State<_VoucherFormSheet> {
     if (result == null || result.files.isEmpty) return;
 
     final file = result.files.first;
-    final xFile = file.path != null ? XFile(file.path!, name: file.name) : XFile.fromData(file.bytes!, name: file.name);
+    final xFile = file.path != null
+        ? XFile(file.path!, name: file.name)
+        : XFile.fromData(file.bytes!, name: file.name);
 
     setState(() {
       _pickedFileName = xFile.name;
@@ -517,7 +576,10 @@ class _VoucherFormSheetState extends State<_VoucherFormSheet> {
       final compressedFile = await CompressionService.processFile(xFile);
       if (!mounted) return;
       if (compressedFile == null) {
-        setState(() { _isUploading = false; _compressionFailed = true; });
+        setState(() {
+          _isUploading = false;
+          _compressionFailed = true;
+        });
         return;
       }
       setState(() {
@@ -539,13 +601,18 @@ class _VoucherFormSheetState extends State<_VoucherFormSheet> {
         decoration: BoxDecoration(
           color: sel ? AppColors.primary : AppColors.surfaceCard,
           borderRadius: BorderRadius.circular(50),
-          border: Border.all(color: sel ? AppColors.primary : AppColors.divider),
+          border: Border.all(
+            color: sel ? AppColors.primary : AppColors.divider,
+          ),
         ),
-        child: Text(label,
-            style: TextStyle(
-                color: sel ? AppColors.surfaceCard : AppColors.textPrimary,
-                fontWeight: FontWeight.w600,
-                fontSize: 13)),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: sel ? AppColors.surfaceCard : AppColors.textPrimary,
+            fontWeight: FontWeight.w600,
+            fontSize: 13,
+          ),
+        ),
       ),
     );
   }
@@ -556,8 +623,9 @@ class _VoucherFormSheetState extends State<_VoucherFormSheet> {
       return;
     }
     if (_compressionFailed) {
-      ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('格式轉換失敗，請重新選擇檔案')));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('格式轉換失敗，請重新選擇檔案')));
       return;
     }
 
@@ -567,20 +635,28 @@ class _VoucherFormSheetState extends State<_VoucherFormSheet> {
     }
 
     if (widget.existing != null) {
-      widget.onSave(widget.existing!.copyWith(
-        title: _titleCtrl.text.trim(),
-        fileType: _fileType,
-      ), bytes, _pickedFile?.name);
+      widget.onSave(
+        widget.existing!.copyWith(
+          title: _titleCtrl.text.trim(),
+          fileType: _fileType,
+        ),
+        bytes,
+        _pickedFile?.name,
+      );
     } else {
-      widget.onSave(Voucher(
-        id: 'v_new_${DateTime.now().millisecondsSinceEpoch}',
-        tripId: 'trip-001',
-        title: _titleCtrl.text.trim(),
-        fileType: _fileType,
-        localStoragePath: _pickedFile?.path ?? '', 
-        uploadedById: widget.currentUserId,
-        uploadedAt: DateTime.now(),
-      ), bytes, _pickedFile?.name);
+      widget.onSave(
+        Voucher(
+          id: 'v_new_${DateTime.now().millisecondsSinceEpoch}',
+          tripId: 'trip-001',
+          title: _titleCtrl.text.trim(),
+          fileType: _fileType,
+          localStoragePath: _pickedFile?.path ?? '',
+          uploadedById: widget.currentUserId,
+          uploadedAt: DateTime.now(),
+        ),
+        bytes,
+        _pickedFile?.name,
+      );
     }
     if (mounted) Navigator.pop(context);
   }

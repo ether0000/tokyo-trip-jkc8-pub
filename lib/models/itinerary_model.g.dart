@@ -28,6 +28,24 @@ Map<String, dynamic> _$DailyItineraryToJson(_DailyItinerary instance) =>
       'events': instance.events.map((e) => e.toJson()).toList(),
     };
 
+_ItineraryTodo _$ItineraryTodoFromJson(Map<String, dynamic> json) =>
+    _ItineraryTodo(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      assigneeId: json['assigneeId'] as String?,
+      notes: json['notes'] as String?,
+      isCompleted: json['isCompleted'] as bool? ?? false,
+    );
+
+Map<String, dynamic> _$ItineraryTodoToJson(_ItineraryTodo instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'title': instance.title,
+      'assigneeId': instance.assigneeId,
+      'notes': instance.notes,
+      'isCompleted': instance.isCompleted,
+    };
+
 _TravelEvent _$TravelEventFromJson(Map<String, dynamic> json) => _TravelEvent(
   id: json['id'] as String,
   startTime: DateTime.parse(json['startTime'] as String),
@@ -45,6 +63,11 @@ _TravelEvent _$TravelEventFromJson(Map<String, dynamic> json) => _TravelEvent(
   lastEditedAt: json['lastEditedAt'] == null
       ? null
       : DateTime.parse(json['lastEditedAt'] as String),
+  todos:
+      (json['todos'] as List<dynamic>?)
+          ?.map((e) => ItineraryTodo.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
 );
 
 Map<String, dynamic> _$TravelEventToJson(_TravelEvent instance) =>
@@ -63,4 +86,5 @@ Map<String, dynamic> _$TravelEventToJson(_TravelEvent instance) =>
       'orderIndex': instance.orderIndex,
       'lastEditedBy': instance.lastEditedBy,
       'lastEditedAt': instance.lastEditedAt?.toIso8601String(),
+      'todos': instance.todos.map((e) => e.toJson()).toList(),
     };

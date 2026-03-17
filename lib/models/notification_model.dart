@@ -14,5 +14,6 @@ sealed class Notification with _$Notification {
     @Default(false) bool isRead,
   }) = _Notification;
 
-  factory Notification.fromJson(Map<String, dynamic> json) => _$NotificationFromJson(json);
+  factory Notification.fromJson(Map<String, dynamic> json) =>
+      _$NotificationFromJson(json);
 }
