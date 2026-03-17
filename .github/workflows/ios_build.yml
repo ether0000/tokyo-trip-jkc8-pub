@@ -26,9 +26,12 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
-      # 4. 關鍵步驟：編譯 iOS，並加上 --no-codesign 參數跳過 Apple 憑證簽名
+      # 4. 關鍵步驟：先清除快取，再編譯 iOS
       - name: Build iOS (No Codesign)
-        run: flutter build ios --release --no-codesign
+        run: |
+          flutter clean
+          flutter pub get
+          flutter build ios --release --no-codesign
 
       # 5. 將編譯出的 Runner.app 打包成 .ipa 檔案
       - name: Create IPA payload
