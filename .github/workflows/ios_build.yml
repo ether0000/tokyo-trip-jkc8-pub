@@ -1,8 +1,10 @@
 name: Build iOS IPA (Unsigned)
 
-# 設定觸發條件：允許我們在 GitHub 網頁上「手動」點擊按鈕觸發編譯
 on:
-  workflow_dispatch:
+  workflow_dispatch: # 保留手動按鈕，以備不時之需
+  push:              # 加入這一行，代表只要有 push 就觸發
+    branches:
+      - main         # 請確認你的預設分支是 main 還是 master
 
 jobs:
   build_ios:
