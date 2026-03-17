@@ -7,7 +7,12 @@ workflows:
 
     scripts:
       - flutter pub get
-      - flutter build ipa --no-codesign
+      - flutter build ipa --release --no-codesign
+      - rm -rf Payload Runner.ipa
+      - mkdir -p Payload
+      - cp -R build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app Payload/
+      - zip -r Runner.ipa Payload
 
     artifacts:
-      - build/ios/ipa/*.ipa
+      - build/ios/archive/*.xcarchive
+      - Runner.ipa
