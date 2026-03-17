@@ -264,12 +264,22 @@ class _BookmarkTile extends StatelessWidget {
             if (bm.location != null && bm.location!.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 2),
-                child: Text(
-                  '📍 ${bm.location}',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: AppColors.textSecondary,
-                  ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.location_on_rounded, size: 14, color: AppColors.primary),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: Text(
+                        bm.location!,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: AppColors.textSecondary,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             const SizedBox(height: 2),
@@ -368,11 +378,20 @@ class _BookmarkFormSheetState extends ConsumerState<_BookmarkFormSheet> {
   String? _selectedPlaceId;
 
   // Task 3.2: preset categories + custom
-  static const _presets = ['自訂…', '餐廳', '咖啡廳', '甜點', '購物', '景點'];
+  static const _presets = [
+    '自訂 (Custom)',
+    '餐廳 (Restaurant)',
+    '咖啡廳 (Cafe)',
+    '甜點 (Dessert)',
+    '購物 (Shopping)',
+    '景點 (Attraction)',
+    '藥妝 (Pharmacy)',
+    '百貨 (Department Store)',
+  ];
   late String _selectedCategory; // holds preset or '自訂…'
   bool _nameError = false;
 
-  String get _finalCategory => _selectedCategory == '自訂…'
+  String get _finalCategory => _selectedCategory == '自訂 (Custom)'
       ? _customCatCtrl.text.trim()
       : _selectedCategory;
 
@@ -387,7 +406,7 @@ class _BookmarkFormSheetState extends ConsumerState<_BookmarkFormSheet> {
     final existingCat = e?.category ?? '';
     _selectedCategory = _presets.contains(existingCat)
         ? existingCat
-        : (existingCat.isEmpty ? '自訂…' : '自訂…');
+        : (existingCat.isEmpty ? '自訂 (Custom)' : '自訂 (Custom)');
     _customCatCtrl = TextEditingController(
       text: _presets.contains(existingCat) ? '' : existingCat,
     );
@@ -501,9 +520,9 @@ class _BookmarkFormSheetState extends ConsumerState<_BookmarkFormSheet> {
               items: _presets
                   .map((p) => DropdownMenuItem(value: p, child: Text(p)))
                   .toList(),
-              onChanged: (v) => setState(() => _selectedCategory = v ?? '自訂…'),
+              onChanged: (v) => setState(() => _selectedCategory = v ?? '自訂 (Custom)'),
             ),
-            if (_selectedCategory == '自訂…') ...[
+            if (_selectedCategory == '自訂 (Custom)') ...[
               const SizedBox(height: 8),
               TextField(
                 controller: _customCatCtrl,

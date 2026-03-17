@@ -268,12 +268,22 @@ class _ShoppingTile extends ConsumerWidget {
               if (shopName != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
-                  child: Text(
-                    '📍 $shopName',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: AppColors.primary,
-                    ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.location_on_rounded, size: 14, color: AppColors.primary),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          shopName!,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppColors.primary,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               if (item.expectedPrice != null)
@@ -403,9 +413,10 @@ class _ShoppingFormSheet extends ConsumerStatefulWidget {
 class _ShoppingFormSheetState extends ConsumerState<_ShoppingFormSheet> {
   final _nameCtrl = TextEditingController();
   final _proxyNameCtrl = TextEditingController();
-  String _category = '藥妝';
   bool _isProxy = false;
   String _amountStr = '0';
+  late String _selectedCategory;
+  late final TextEditingController _customCatCtrl = TextEditingController();
 
   final _locationCtrl = TextEditingController();
   final _mapCtrl = TextEditingController();
@@ -414,16 +425,27 @@ class _ShoppingFormSheetState extends ConsumerState<_ShoppingFormSheet> {
   String? _selectedPlaceId;
   String? _shopBookmarkId;
 
-  final List<String> _categories = ['藥妝', '零食', '伴手禮', '動漫周邊', '服飾', '其他'];
+  static const _presets = [
+    '自訂 (Custom)',
+    '藥妝 (Pharmacy)',
+    '零食 (Snacks)',
+    '伴手禮 (Souvenirs)',
+    '動漫周邊 (Anime)',
+    '服飾 (Clothing)',
+    '其他 (Other)',
+  ];
 
   @override
   void initState() {
     super.initState();
+    final existingCat = widget.existing?.category ?? '';
+    _selectedCategory = _presets.contains(existingCat) ? existingCat : '自訂 (Custom)';
+    _customCatCtrl.text = _presets.contains(existingCat) ? '' : existingCat;
+    
     if (widget.existing != null) {
       final e = widget.existing!;
       _nameCtrl.text = e.name;
       _proxyNameCtrl.text = e.proxyName ?? '';
-      _category = e.category;
       _isProxy = e.isProxy;
       _amountStr = e.expectedPrice?.toStringAsFixed(0) ?? '0';
       _locationCtrl.text = e.location ?? '';
@@ -434,6 +456,10 @@ class _ShoppingFormSheetState extends ConsumerState<_ShoppingFormSheet> {
       _shopBookmarkId = e.shopBookmarkId;
     }
   }
+
+  String get _finalCategory => _selectedCategory == '自訂 (Custom)'
+      ? _customCatCtrl.text.trim()
+      : _selectedCategory;
 
   double get _expectedPrice => double.tryParse(_amountStr) ?? 0;
 
@@ -506,7 +532,7 @@ class _ShoppingFormSheetState extends ConsumerState<_ShoppingFormSheet> {
                   const SizedBox(height: 16),
                   _label('分類'),
                   DropdownButtonFormField<String>(
-                    value: _category,
+                    value: _selectedCategory,
                     decoration: InputDecoration(
                       contentPadding: const EdgeInsets.symmetric(
                         horizontal: 14,
@@ -517,11 +543,21 @@ class _ShoppingFormSheetState extends ConsumerState<_ShoppingFormSheet> {
                         borderSide: const BorderSide(color: AppColors.divider),
                       ),
                     ),
-                    items: _categories
-                        .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                    items: _presets
+                        .map((p) => DropdownMenuItem(value: p, child: Text(p)))
                         .toList(),
-                    onChanged: (v) => setState(() => _category = v!),
+                    onChanged: (v) => setState(() => _selectedCategory = v ?? _presets.first),
                   ),
+                  if (_selectedCategory == '自訂 (Custom)') ...[
+                    const SizedBox(height: 16),
+                    _label('自訂分類名稱'),
+                    TextField(
+                      controller: _customCatCtrl,
+                      decoration: const InputDecoration(
+                        hintText: '例：電器',
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 16),
                   _label('購買目的'),
                   Row(
@@ -596,7 +632,7 @@ class _ShoppingFormSheetState extends ConsumerState<_ShoppingFormSheet> {
                         decoration: const InputDecoration(
                           hintText: '點擊搜尋地點...',
                           prefixIcon: Icon(
-                            Icons.location_on,
+                            Icons.location_on_rounded,
                             color: AppColors.primary,
                             size: 20,
                           ),
@@ -678,7 +714,7 @@ class _ShoppingFormSheetState extends ConsumerState<_ShoppingFormSheet> {
           'shop_${DateTime.now().millisecondsSinceEpoch}',
       tripId: tripId,
       name: _nameCtrl.text,
-      category: _category,
+      category: _finalCategory,
       creatorId: widget.existing?.creatorId ?? currentUser?.id ?? 'Jenny',
       creatorName: widget.existing?.creatorName ?? currentUser?.name ?? 'Jenny',
       isProxy: _isProxy,

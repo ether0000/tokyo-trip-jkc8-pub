@@ -600,8 +600,8 @@ class _EventTile extends ConsumerWidget {
                     if (event.notes != null && event.notes!.isNotEmpty) ...[
                       const SizedBox(height: 8),
                       Text(
-                        event.notes!,
-                        style: const TextStyle(fontSize: 12, fontStyle: FontStyle.italic, color: AppColors.textSecondary),
+                        '💬 ${event.notes!}',
+                        style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
                       ),
                     ],
                   ],
@@ -831,7 +831,12 @@ class _EventFormSheetState extends ConsumerState<_EventFormSheet> {
                                     onChanged: (val) {
                                       _todos[i] = todo.copyWith(title: val);
                                     },
-                                    controller: TextEditingController(text: todo.title)..selection = TextSelection.fromPosition(TextPosition(offset: todo.title.length)),
+                                    controller: TextEditingController.fromValue(
+                                      TextEditingValue(
+                                        text: todo.title,
+                                        selection: TextSelection.collapsed(offset: todo.title.length),
+                                      ),
+                                    ),
                                   ),
                                 ),
                                 IconButton(
@@ -850,7 +855,12 @@ class _EventFormSheetState extends ConsumerState<_EventFormSheet> {
                               onChanged: (val) {
                                 _todos[i] = todo.copyWith(notes: val);
                               },
-                              controller: TextEditingController(text: todo.notes ?? '')..selection = TextSelection.fromPosition(TextPosition(offset: (todo.notes ?? '').length)),
+                              controller: TextEditingController.fromValue(
+                                TextEditingValue(
+                                  text: todo.notes ?? '',
+                                  selection: TextSelection.collapsed(offset: (todo.notes ?? '').length),
+                                ),
+                              ),
                             ),
                             const SizedBox(height: 4),
                             const Text('負責人', style: TextStyle(fontSize: 11, color: AppColors.textSecondary, fontWeight: FontWeight.w600)),

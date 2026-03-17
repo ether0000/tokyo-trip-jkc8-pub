@@ -754,6 +754,7 @@ class _ExpenseFormSheetState extends State<ExpenseFormSheet> {
   double _exchangeRate = 0.215;
   late ExpenseType _type;
   String? _category;
+  late final TextEditingController _customCatCtrl = TextEditingController();
   bool _isSettled = false;
   bool _isEdit = false;
   bool _rateFetching = false;
@@ -781,6 +782,16 @@ class _ExpenseFormSheetState extends State<ExpenseFormSheet> {
           )
         : ExpenseType.group;
     _category = e?.category;
+    if (_category != null && ![
+      'Food',
+      'Transport',
+      'Shopping',
+      'Hotel',
+      'Tickets',
+    ].contains(_category)) {
+      _customCatCtrl.text = _category!;
+      _category = 'Other';
+    }
     _isSettled = e?.isSettled ?? false;
     // Task 2.1: Fetch rate for the expense date on open
     WidgetsBinding.instance.addPostFrameCallback(
@@ -990,8 +1001,24 @@ class _ExpenseFormSheetState extends State<ExpenseFormSheet> {
                         child: Text('其他 (Other)'),
                       ),
                     ],
-                    onChanged: (v) => setState(() => _category = v),
+                    onChanged: (v) => setState(() {
+                      _category = v;
+                      if (v != 'Other') _customCatCtrl.clear();
+                    }),
                   ),
+                  if (_category == 'Other') ...[
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: _customCatCtrl,
+                      decoration: const InputDecoration(
+                        hintText: '輸入自訂分類名稱 (如：保險)...',
+                        labelText: '自訂事項 (Other Detail)',
+                        filled: true,
+                        fillColor: AppColors.surface,
+                      ),
+                      onChanged: (_) => setState(() {}),
+                    ),
+                  ],
                   const SizedBox(height: 16),
 
                   // 日期
@@ -1334,7 +1361,9 @@ class _ExpenseFormSheetState extends State<ExpenseFormSheet> {
       exchangeRate: _exchangeRate,
       type: _type,
       splitWithIds: _type == ExpenseType.group ? _splitWith : [],
-      category: _category,
+      category: _category == 'Other' && _customCatCtrl.text.isNotEmpty
+          ? _customCatCtrl.text.trim()
+          : _category,
       isSettled: _isSettled,
       createdAt: _selectedDate,
     );

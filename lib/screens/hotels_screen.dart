@@ -34,6 +34,10 @@ class HotelsScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: AppColors.background,
+      appBar: AppBar(
+        title: const Text('住宿資訊', style: TextStyle(fontWeight: FontWeight.w800)),
+        centerTitle: false,
+      ),
       body: hotelsAsync.when(
         data: (hotels) {
           if (hotels.isEmpty) {

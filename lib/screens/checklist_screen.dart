@@ -367,12 +367,19 @@ class _ChecklistFormSheetState extends State<_ChecklistFormSheet> {
   late String _type;
   late String? _assigneeId;
 
-  static const _presets = ['自訂…', '服飾', '3C電子', '盥洗用品', '證件文件', '其他'];
+  static const _presets = [
+    '自訂 (Custom)',
+    '服飾 (Clothing)',
+    '3C電子 (Electronics)',
+    '盥洗用品 (Toiletries)',
+    '證件文件 (Documents)',
+    '其他 (Other)',
+  ];
   late String _selectedCategory;
   bool _titleError = false;
   bool _assigneeError = false;
 
-  String get _finalCategory => _selectedCategory == '自訂…'
+  String get _finalCategory => _selectedCategory == '自訂 (Custom)'
       ? _customCatCtrl.text.trim()
       : _selectedCategory;
 
@@ -384,7 +391,7 @@ class _ChecklistFormSheetState extends State<_ChecklistFormSheet> {
     _type = e?.type ?? 'PERSONAL';
     _assigneeId = e?.assigneeId;
     final existingCat = e?.category ?? '';
-    _selectedCategory = _presets.contains(existingCat) ? existingCat : '自訂…';
+    _selectedCategory = _presets.contains(existingCat) ? existingCat : '自訂 (Custom)';
     _customCatCtrl = TextEditingController(
       text: _presets.contains(existingCat) ? '' : existingCat,
     );
@@ -476,9 +483,9 @@ class _ChecklistFormSheetState extends State<_ChecklistFormSheet> {
               items: _presets
                   .map((p) => DropdownMenuItem(value: p, child: Text(p)))
                   .toList(),
-              onChanged: (v) => setState(() => _selectedCategory = v ?? '自訂…'),
+              onChanged: (v) => setState(() => _selectedCategory = v ?? '自訂 (Custom)'),
             ),
-            if (_selectedCategory == '自訂…') ...[
+            if (_selectedCategory == '自訂 (Custom)') ...[
               const SizedBox(height: 8),
               TextField(
                 controller: _customCatCtrl,
