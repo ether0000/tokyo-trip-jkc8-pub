@@ -17,8 +17,11 @@ class ExpenseState {
 }
 
 class ExpenseNotifier extends AsyncNotifier<ExpenseState> {
+  StreamSubscription<List<Expense>>? _subscription;
+
   @override
   FutureOr<ExpenseState> build() {
+    ref.onDispose(() => _subscription?.cancel());
     return _listenToFirestore('trip-001');
   }
 
@@ -26,10 +29,14 @@ class ExpenseNotifier extends AsyncNotifier<ExpenseState> {
     final firestore = ref.watch(firestoreServiceProvider);
     final completer = Completer<ExpenseState>();
 
-    firestore.getExpenses(tripId).listen((items) {
+    _subscription?.cancel();
+    _subscription = firestore.getExpenses(tripId).listen((items) {
       final newState = ExpenseState(items: items);
       state = AsyncValue.data(newState);
       if (!completer.isCompleted) completer.complete(newState);
+    }, onError: (err, stack) {
+      state = AsyncValue.error(err, stack);
+      if (!completer.isCompleted) completer.completeError(err, stack);
     });
 
     return completer.future;

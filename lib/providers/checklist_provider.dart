@@ -4,8 +4,11 @@ import '../models/checklist_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ChecklistItemNotifier extends AsyncNotifier<List<ChecklistItem>> {
+  StreamSubscription<List<ChecklistItem>>? _subscription;
+
   @override
   FutureOr<List<ChecklistItem>> build() {
+    ref.onDispose(() => _subscription?.cancel());
     return _listenToFirestore();
   }
 
@@ -14,9 +17,13 @@ class ChecklistItemNotifier extends AsyncNotifier<List<ChecklistItem>> {
     final completer = Completer<List<ChecklistItem>>();
     const String tripId = 'trip-001';
 
-    firestore.getChecklistItems(tripId).listen((items) {
+    _subscription?.cancel();
+    _subscription = firestore.getChecklistItems(tripId).listen((items) {
       state = AsyncValue.data(items);
       if (!completer.isCompleted) completer.complete(items);
+    }, onError: (err, stack) {
+      state = AsyncValue.error(err, stack);
+      if (!completer.isCompleted) completer.completeError(err, stack);
     });
 
     return completer.future;

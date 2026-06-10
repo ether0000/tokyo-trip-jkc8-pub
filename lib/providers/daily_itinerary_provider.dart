@@ -80,14 +80,7 @@ class DailyItineraryNotifier extends StreamNotifier<List<DailyVm>> {
 
   Future<void> addEvent(String tripId, String dayId, TravelEvent event) async {
     final firestore = ref.read(firestoreServiceProvider);
-    final daily = await firestore.getDetailItinerary(tripId, dayId);
-    if (daily == null) return;
-
-    final updatedEvents = [...daily.events, event];
-    await firestore.saveItinerary(
-      tripId,
-      daily.copyWith(events: updatedEvents),
-    );
+    await firestore.addEventTx(tripId, dayId, event);
   }
 
   Future<void> updateEvent(
@@ -96,34 +89,12 @@ class DailyItineraryNotifier extends StreamNotifier<List<DailyVm>> {
     TravelEvent event,
   ) async {
     final firestore = ref.read(firestoreServiceProvider);
-    final daily = await firestore.getDetailItinerary(tripId, dayId);
-    if (daily == null) return;
-
-    final updatedEvents = daily.events
-        .map((e) => e.id == event.id ? event : e)
-        .toList();
-    await firestore.saveItinerary(
-      tripId,
-      daily.copyWith(events: updatedEvents),
-    );
+    await firestore.updateEventTx(tripId, dayId, event);
   }
 
   Future<void> deleteEvent(String tripId, String dayId, String eventId) async {
     final firestore = ref.read(firestoreServiceProvider);
-    final daily = await firestore.getDetailItinerary(tripId, dayId);
-    if (daily == null) return;
-
-    final updatedEvents = daily.events.where((e) => e.id != eventId).toList();
-
-    if (updatedEvents.isEmpty) {
-      // If no events left, remove the day itinerary block entirely
-      await firestore.deleteItinerary(tripId, dayId);
-    } else {
-      await firestore.saveItinerary(
-        tripId,
-        daily.copyWith(events: updatedEvents),
-      );
-    }
+    await firestore.deleteEventTx(tripId, dayId, eventId);
   }
 
   Future<void> updateEventsOrder(
@@ -132,25 +103,7 @@ class DailyItineraryNotifier extends StreamNotifier<List<DailyVm>> {
     List<TravelEvent> reorderedAnytimeEvents,
   ) async {
     final firestore = ref.read(firestoreServiceProvider);
-    final daily = await firestore.getDetailItinerary(tripId, dayId);
-    if (daily == null) return;
-
-    // We only update the orderIndex for the anytime events passed in
-    // Keep the timed events exactly as they are.
-    final updatedEvents = daily.events.map((e) {
-      final matchedAnytime = reorderedAnytimeEvents
-          .where((re) => re.id == e.id)
-          .firstOrNull;
-      if (matchedAnytime != null) {
-        return e.copyWith(orderIndex: matchedAnytime.orderIndex);
-      }
-      return e;
-    }).toList();
-
-    await firestore.saveItinerary(
-      tripId,
-      daily.copyWith(events: updatedEvents),
-    );
+    await firestore.updateEventsOrderTx(tripId, dayId, reorderedAnytimeEvents);
   }
 
   Future<void> toggleTodo(
@@ -160,26 +113,7 @@ class DailyItineraryNotifier extends StreamNotifier<List<DailyVm>> {
     String todoId,
   ) async {
     final firestore = ref.read(firestoreServiceProvider);
-    final daily = await firestore.getDetailItinerary(tripId, dayId);
-    if (daily == null) return;
-
-    final updatedEvents = daily.events.map((e) {
-      if (e.id == eventId) {
-        final updatedTodos = e.todos.map((t) {
-          if (t.id == todoId) {
-            return t.copyWith(isCompleted: !t.isCompleted);
-          }
-          return t;
-        }).toList();
-        return e.copyWith(todos: updatedTodos);
-      }
-      return e;
-    }).toList();
-
-    await firestore.saveItinerary(
-      tripId,
-      daily.copyWith(events: updatedEvents),
-    );
+    await firestore.toggleTodoTx(tripId, dayId, eventId, todoId);
   }
 
   Future<void> removeDay(String tripId, String dayId) async {

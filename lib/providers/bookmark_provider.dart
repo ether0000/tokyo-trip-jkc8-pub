@@ -4,8 +4,11 @@ import '../models/bookmark_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class BookmarkNotifier extends AsyncNotifier<List<Bookmark>> {
+  StreamSubscription<List<Bookmark>>? _subscription;
+
   @override
   FutureOr<List<Bookmark>> build() {
+    ref.onDispose(() => _subscription?.cancel());
     return _listenToFirestore();
   }
 
@@ -14,9 +17,13 @@ class BookmarkNotifier extends AsyncNotifier<List<Bookmark>> {
     final completer = Completer<List<Bookmark>>();
     const String tripId = 'trip-001';
 
-    firestore.getBookmarks(tripId).listen((items) {
+    _subscription?.cancel();
+    _subscription = firestore.getBookmarks(tripId).listen((items) {
       state = AsyncValue.data(items);
       if (!completer.isCompleted) completer.complete(items);
+    }, onError: (err, stack) {
+      state = AsyncValue.error(err, stack);
+      if (!completer.isCompleted) completer.completeError(err, stack);
     });
 
     return completer.future;

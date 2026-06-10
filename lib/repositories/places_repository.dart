@@ -21,6 +21,11 @@ class PlaceDetails {
 class PlacesRepository {
   final String _apiKey = dotenv.get('GOOGLE_PLACES_API_KEY');
 
+  String _mask(String text) {
+    if (_apiKey.isEmpty) return text;
+    return text.replaceAll(_apiKey, '***');
+  }
+
   Future<List<PlaceSearchResult>> searchPlaces(String query) async {
     if (query.isEmpty) return [];
     debugPrint('@@@ searchPlaces: Direct Mode, query=$query');
@@ -28,7 +33,7 @@ class PlacesRepository {
     final uri = Uri.parse(
         'https://maps.googleapis.com/maps/api/place/autocomplete/json?input=${Uri.encodeComponent(query)}&key=$_apiKey&language=zh-TW');
     
-    debugPrint('@@@ searchPlaces: Requesting Direct URI: $uri');
+    debugPrint('@@@ searchPlaces: Requesting Direct URI: ${_mask(uri.toString())}');
 
     try {
       final res = await http.get(uri);
@@ -47,14 +52,15 @@ class PlacesRepository {
         } else if (data['status'] == 'ZERO_RESULTS') {
           return [];
         } else {
-          throw Exception('Google API Error: ${data['status']} - ${data['error_message'] ?? 'No message'}');
+          throw Exception(_mask('Google API Error: ${data['status']} - ${data['error_message'] ?? 'No message'}'));
         }
       } else {
         throw Exception('HTTP Error: ${res.statusCode}');
       }
     } catch (e) {
-      debugPrint("Places search error: $e");
-      rethrow;
+      final sanitizedErr = _mask(e.toString());
+      debugPrint("Places search error: $sanitizedErr");
+      throw Exception(sanitizedErr);
     }
   }
 
@@ -63,7 +69,7 @@ class PlacesRepository {
     final uri = Uri.parse(
         'https://maps.googleapis.com/maps/api/place/details/json?place_id=$placeId&key=$_apiKey&language=zh-TW&fields=place_id,geometry,formatted_address');
     
-    debugPrint('@@@ getPlaceDetails: Requesting Direct URI: $uri');
+    debugPrint('@@@ getPlaceDetails: Requesting Direct URI: ${_mask(uri.toString())}');
 
     try {
       final res = await http.get(uri);
@@ -78,14 +84,15 @@ class PlacesRepository {
             placeId: placeId,
           );
         } else {
-          throw Exception('Google API Error: ${data['status']} - ${data['error_message'] ?? 'No message'}');
+          throw Exception(_mask('Google API Error: ${data['status']} - ${data['error_message'] ?? 'No message'}'));
         }
       } else {
         throw Exception('HTTP Error: ${res.statusCode}');
       }
     } catch (e) {
-      debugPrint("Places details error: $e");
-      rethrow;
+      final sanitizedErr = _mask(e.toString());
+      debugPrint("Places details error: $sanitizedErr");
+      throw Exception(sanitizedErr);
     }
   }
 }

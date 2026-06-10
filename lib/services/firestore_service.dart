@@ -232,6 +232,125 @@ class FirestoreService {
         .set(itinerary.toJson());
   }
 
+  Future<void> addEventTx(String tripId, String dayId, TravelEvent event) async {
+    final docRef = _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('itineraries')
+        .doc(dayId);
+    await _db.runTransaction((transaction) async {
+      final snap = await transaction.get(docRef);
+      if (!snap.exists) return;
+      final daily = DailyItinerary.fromJson(snap.data()!);
+      final updatedEvents = [...daily.events, event];
+      transaction.update(docRef, {
+        'events': updatedEvents.map((e) => e.toJson()).toList(),
+      });
+    });
+  }
+
+  Future<void> updateEventTx(String tripId, String dayId, TravelEvent event) async {
+    final docRef = _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('itineraries')
+        .doc(dayId);
+    await _db.runTransaction((transaction) async {
+      final snap = await transaction.get(docRef);
+      if (!snap.exists) return;
+      final daily = DailyItinerary.fromJson(snap.data()!);
+      final updatedEvents = daily.events
+          .map((e) => e.id == event.id ? event : e)
+          .toList();
+      transaction.update(docRef, {
+        'events': updatedEvents.map((e) => e.toJson()).toList(),
+      });
+    });
+  }
+
+  Future<void> deleteEventTx(String tripId, String dayId, String eventId) async {
+    final docRef = _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('itineraries')
+        .doc(dayId);
+    await _db.runTransaction((transaction) async {
+      final snap = await transaction.get(docRef);
+      if (!snap.exists) return;
+      final daily = DailyItinerary.fromJson(snap.data()!);
+      final updatedEvents = daily.events.where((e) => e.id != eventId).toList();
+      if (updatedEvents.isEmpty) {
+        transaction.delete(docRef);
+      } else {
+        transaction.update(docRef, {
+          'events': updatedEvents.map((e) => e.toJson()).toList(),
+        });
+      }
+    });
+  }
+
+  Future<void> updateEventsOrderTx(
+    String tripId,
+    String dayId,
+    List<TravelEvent> reorderedAnytimeEvents,
+  ) async {
+    final docRef = _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('itineraries')
+        .doc(dayId);
+    await _db.runTransaction((transaction) async {
+      final snap = await transaction.get(docRef);
+      if (!snap.exists) return;
+      final daily = DailyItinerary.fromJson(snap.data()!);
+      final updatedEvents = daily.events.map((e) {
+        final matchedAnytime = reorderedAnytimeEvents
+            .where((re) => re.id == e.id)
+            .firstOrNull;
+        if (matchedAnytime != null) {
+          return e.copyWith(orderIndex: matchedAnytime.orderIndex);
+        }
+        return e;
+      }).toList();
+      transaction.update(docRef, {
+        'events': updatedEvents.map((e) => e.toJson()).toList(),
+      });
+    });
+  }
+
+  Future<void> toggleTodoTx(
+    String tripId,
+    String dayId,
+    String eventId,
+    String todoId,
+  ) async {
+    final docRef = _db
+        .collection('trips')
+        .doc(tripId)
+        .collection('itineraries')
+        .doc(dayId);
+    await _db.runTransaction((transaction) async {
+      final snap = await transaction.get(docRef);
+      if (!snap.exists) return;
+      final daily = DailyItinerary.fromJson(snap.data()!);
+      final updatedEvents = daily.events.map((e) {
+        if (e.id == eventId) {
+          final updatedTodos = e.todos.map((t) {
+            if (t.id == todoId) {
+              return t.copyWith(isCompleted: !t.isCompleted);
+            }
+            return t;
+          }).toList();
+          return e.copyWith(todos: updatedTodos);
+        }
+        return e;
+      }).toList();
+      transaction.update(docRef, {
+        'events': updatedEvents.map((e) => e.toJson()).toList(),
+      });
+    });
+  }
+
   Future<void> deleteItinerary(String tripId, String dayId) async {
     await _db
         .collection('trips')
